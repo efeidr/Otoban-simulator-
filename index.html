@@ -69,8 +69,11 @@ button:disabled{opacity:.4}
 <div class="ctl hide" id="pedal"><div class="pedal" id="brakeP" data-k="brake" role="button">FREN</div><div class="pedal" id="gasP" data-k="gas" role="button">GAZ</div></div>
 <div class="side hide" id="nos" data-k="nos" role="button">🔥<small id="nosv">NOS</small></div>
 <div class="side hide" id="horn" data-k="horn" role="button">📢</div>
-<div id="tools" class="hide"><div data-k="sigL" aria-label="Sol sinyal">⬅️</div><div data-k="flash" aria-label="Selektör">🔆</div><div data-k="sigR" aria-label="Sağ sinyal">➡️</div><div data-k="wipe" aria-label="Silecek">🧹</div><div data-k="peek" aria-label="Yan koltuk">👀</div><div data-k="phone" aria-label="Görevler">📱</div></div>
+<div id="tools" class="hide"><div data-k="wipe" aria-label="Silecek">🧹</div><div data-k="peek" aria-label="Yan koltuk">👀</div><div data-k="phone" aria-label="Görevler">📱</div></div>
 <div id="job" class="box hide"></div>
+<div id="sigs" class="hide"><div data-k="sigL" role="button" aria-label="Sol sinyal">◀</div><div data-k="haz" role="button" aria-label="Dörtlü">▲</div><div data-k="sigR" role="button" aria-label="Sağ sinyal">▶</div></div>
+<div class="side hide" id="flashb" data-k="flash" role="button" aria-label="Selektör">🔆</div>
+<div id="player" class="hide"><div><button id="pprev" aria-label="Önceki müzik">⏮</button><button id="pplay" aria-label="Çal veya durdur">▶</button><button id="pnext" aria-label="Sonraki müzik">⏭</button></div><span id="pname"></span></div>
 <div id="walkui" class="hide"><div id="winfo" class="box"></div>
 <div id="wpad"><div data-k="wu" role="button">▲</div><div data-k="wl" role="button">◀</div><div data-k="wd" role="button">▼</div><div data-k="wr" role="button">▶</div></div>
 <div id="wact" data-k="act" role="button" class="hide"></div></div>
@@ -215,6 +218,29 @@ input[type=text],input[type=email],input[type=password],input[type=tel],input[ty
 #wpad [data-k=wu]{grid-column:2}#wpad [data-k=wl]{grid-row:2;grid-column:1}#wpad [data-k=wd]{grid-row:2;grid-column:2}#wpad [data-k=wr]{grid-row:2;grid-column:3}
 #wact{position:fixed;right:14px;bottom:40px;max-width:300px;min-height:74px;padding:12px 16px;border-radius:18px;background:#ffc62e;color:#141821;font-weight:800;display:flex;align-items:center;text-align:center;touch-action:none}
 .land #job{top:134px;left:170px;right:150px}</style>
+<div id="modes" class="hide"><div id="mbox"><h2>Nasıl yola çıkıyorsun?</h2><div id="mgrid"></div><button class="px green" id="mcancel">Vazgeç</button></div></div>
+<style>
+#modes{position:fixed;inset:0;z-index:6;background:#000a;display:flex;align-items:center;justify-content:center;padding:8px}
+#mbox{width:min(600px,100%);max-height:100%;overflow-y:auto;background:#1c5fb5;border:4px solid #fff3de;padding:10px;display:flex;flex-direction:column;gap:8px}
+#mbox h2{font-size:18px}
+#mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+button.mcard{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:104px}
+.mcard span{font-size:26px}.mcard b{font-size:15px}.mcard small{font-size:11px;font-weight:600}
+#mcancel{flex:none}
+#sigs{position:fixed;left:10px;bottom:172px;display:flex;gap:6px}
+#sigs div{width:54px;height:42px;background:#0007;border:3px solid #fff6;color:#ffd23f;font-size:18px;display:flex;align-items:center;justify-content:center;touch-action:none}
+#sigs div.lit,#sigs div.on{background:#2fbf4a;color:#fff}
+#horn{left:auto!important;right:80px!important;bottom:88px!important}
+#flashb{right:146px;bottom:88px}
+#nos{right:10px!important;bottom:132px!important}
+#gears{bottom:8px!important;right:156px!important}
+#player{position:fixed;left:8px;top:104px;width:126px;background:#1d1a3acc;padding:4px;border:1px solid #fff3;text-align:center}
+#player div{display:flex;gap:4px}
+#player button{flex:1;padding:5px 0;background:#000a;font-size:13px;border-radius:6px}
+#pname{display:block;font-size:11px;font-weight:800;margin-top:2px;white-space:nowrap;overflow:hidden}
+#limit{left:142px!important;top:52px!important}
+.land #job{left:198px!important}
+</style>
 <div class="panel hide" id="station"><div class="wrap">
   <h1>⛽ Benzinlik</h1>
   <p id="sinfo" class="note"></p>
@@ -774,9 +800,10 @@ function car3d(x,z,o,cockpit){
   const blk=(px,py,pz,w,h,d,c,op)=>draw(cube,M(roll,T(px,py,pz),Sc(w,h,d)),c,op);
   const back=truck?3.63:-b.tail+.01,front=truck?-3.82:-b.front-.01,ty=truck?1:{suv:.95,cuv:.96,van:1.2,mpv:.95,box:.76}[sh]||.82;
   for(const s of[-1,1]){
+    if(!truck&&o.bi!=null&&o.bi<7){lamps(o.bi,s,blk,front,back,sh==='suv'?.95:sh==='box'?.72:.68,ty,o.brake)}else{
     blk(s*.62,ty,back,.34,.13,.05,[.3,.004,.004],{r:.2,coat:1,em:o.brake?[7,.12,.05]:[1.6,.02,.01]});
-    blk(s*.62,truck?.9:sh==='suv'?.95:sh==='box'?.72:.68,front,sh==='suv'?.22:sh==='box'?.42:.38,sh==='suv'?.22:sh==='box'?.18:.09,.05,[.8,.8,.75],{r:.1,em:[4,3.6,2.6]});
-    if(o.blink===s)blk(s*.86,ty,back+.01,.1,.14,.05,[1,.4,0],{em:[9,3,0]});
+    blk(s*.62,truck?.9:sh==='suv'?.95:sh==='box'?.72:.68,front,sh==='suv'?.22:sh==='box'?.42:.38,sh==='suv'?.22:sh==='box'?.18:.09,.05,[.8,.8,.75],{r:.1,em:[4,3.6,2.6]});}
+    if(o.blink===s||o.blink===2)blk(s*.86,ty,back+.01,.1,.14,.05,[1,.4,0],{em:[9,3,0]});
     if(!truck)blk(s*1.0,sh==='suv'||sh==='van'?1.24:1.04,sh==='van'?-1.1:-.85,.17,sh==='van'?.22:.11,.13,sh==='box'||sh==='van'?[.008,.008,.009]:col,sh==='box'||sh==='van'?{r:.6}:paint);
   }
   if(!truck){blk(0,.45,back,1.5,.16,.04,[.01,.01,.012],{r:.5});blk(0,.55,front,.9,.16,.04,[.01,.01,.012],{r:.3,m:.8});
@@ -837,7 +864,7 @@ function cockpit3d(px){
   for(const m_ of redArcs)draw(m_,wm,[.45,.006,.006],{r:.35,coat:.8});
   draw(quadM,M(wm,T(0,0,.018),Sc(.075,.075,1)),[1,1,1],{kind:2,map:badgeTex(S.car),em:[.7,.7,.7]});
   const turn=Math.max(-.9,Math.min(.9,wheelAng));
-  for(const sd of[-1,1]){const a=(sd<0?2.75:.39)+turn,cy=Math.cos(-.34),sy=Math.sin(-.34),ly=Math.sin(a)*.175,hand=[x+Math.cos(a)*.175,.81+ly*cy,-.43+ly*sy+.028];
+  for(const sd of intView()?[]:[-1,1]){const a=(sd<0?2.75:.39)+turn,cy=Math.cos(-.34),sy=Math.sin(-.34),ly=Math.sin(a)*.175,hand=[x+Math.cos(a)*.175,.81+ly*cy,-.43+ly*sy+.028];
     if(sd>0&&shiftT>0){const k_=Math.sin(Math.min(1,shiftT/.6)*3.1416);for(const[i_,t_]of[[0,x+.27],[1,.83],[2,-.42]])hand[i_]+=(t_-hand[i_])*k_;block(x+.27,.76,-.42,.025,.14,.025,[.4,.42,.45],{m:.9})}
     draw(ball,M(T(...hand),Rz(a),Sc(.038,.052,.038)),[.75,.38,.01],{r:.5,coat:.4});
     for(let f=-1;f<2;f++)draw(ball,M(T(hand[0]-sd*.022,hand[1]+f*.022,hand[2]-.018),Sc(.027,.012,.022)),[.75,.38,.01],{r:.5});
@@ -854,7 +881,7 @@ function cockpit3d(px){
 }
 let trav=0,spin=0,wheelAng=0,swing=0,swingV=0;
 function scene(mode){ // 'sh' gölge, 'ref' yansıma, 'main', 'mir' ayna
-  const garage=state==='garage',px=garage?0:x,cock=inside&&!garage&&state!=='walk'&&mode==='main';
+  const garage=state==='garage',px=garage?0:x,cock=(inside&&!garage&&state!=='walk'||intView())&&mode==='main';
   if(mode!=='sh'&&mode!=='ref'){P.f('uPlayer',px,cock?0:1,0,0);draw(ground,I(),[1,1,1],{kind:1})}
   const trav_=pos+trav, W_=map().i, hs=n=>{const q=Math.sin(n*91.7)*43758.5;return q-Math.floor(q)};
   const nearSt=d=>!garage&&Math.abs(d-(nextSt-pos))<70;
@@ -907,7 +934,7 @@ function scene(mode){ // 'sh' gölge, 'ref' yansıma, 'main', 'mir' ayna
   if(garage&&tab==='chr'){hero(0,0,3.1416+Math.sin(performance.now()/1500)*.6,0);return}
   car3d(px,0,look_,cock);
   if(cock){if(isMoto())motoCockpit(px);else cockpit3d(px)}
-  if(state==='walk')walkScene();jobScene();
+  if(state==='walk')walkScene();jobScene();chaseScene(px,cock);
 }
 const bind=(u,t)=>{gl.activeTexture(gl.TEXTURE0+u);gl.bindTexture(gl.TEXTURE_2D,t)};
 const into=t=>{gl.bindFramebuffer(gl.FRAMEBUFFER,t?t.f:null);gl.viewport(0,0,t?t.w:RW,t?t.h:RH)};
@@ -921,7 +948,8 @@ function render(dt){
   const cur=garage?0:curve;
   {const goal=-steer*.45-curve*260+Math.sin(performance.now()/230)*.05*Math.min(1,v/20),h=Math.min(.04,dt);swingV+=((goal-swing)*40-swingV*3)*h;swing+=swingV*h}
   let eye,at,fov;
-  if(garage&&tab==='chr'){eye=[0,1.9,land?5.5:8.5];at=[0,.95,0];fov=.75}
+  if(intView()){eye=[-.45,1.45,1.0];at=[.16,.96,-.5];fov=1.3}
+  else if(garage&&tab==='chr'){eye=[0,1.9,land?5.5:8.5];at=[0,.95,0];fov=.75}
   else if(garage){const a=performance.now()/5000;const R=(land?($('drawer').classList.contains('hide')?13:11):Math.max(8,5.2*H/W+2))*(isTruck()?1.7:1);eye=[Math.sin(a)*R,R*.27,Math.cos(a)*R];at=[0,.7,0];fov=land?.75:.85}
   else if(state==='walk'&&walk){eye=[walk.x-2.6,5,walk.z+(land?5.5:8)];at=[walk.x+.3,.8,walk.z-1.2];fov=land?.9:1.05}
   else if(inside&&isMoto()){eye=[x,1.52+bump(pos)*.7,.2];at=[x+steer*.3,.95,-3];fov=land?1.05:1.3}
@@ -989,6 +1017,7 @@ function action(k){
   ac();
   if(k==='horn')honk();
   if(k==='phone'){renderJobs();openSheet('jobs')}
+  if(k==='haz'){sig=sig===2?0:2}
   if(k==='sigL'||k==='sigR'){const d=k==='sigL'?-1:1;sig=sig===d?0:d}
   if(k==='flash'){flashT=.9;let n_=0;for(const n of npcs){const d=n.z-pos;if(d>0&&d<70&&Math.abs(n.x-x)<2&&!n.blink){const to=n.l===1?(Math.random()<.5?0:2):1;n.to=to;n.blink=to>n.l?1:-1;n.t=1;n_++}}if(n_)say('Öndeki araç yol veriyor',1.2)}
   if(k==='wipe'){wipe=!wipe;say(wipe?'Silecekler açık':'Silecekler kapalı',1)}
@@ -1005,6 +1034,7 @@ function extras(dt){
   // hız sınırı ve polis
   const lim=limitAt(pos),kmh=v*3.6;$('limit').textContent=lim||'//';
   overT=lim&&kmh>lim+8?overT+dt:0;
+  if(chase)overT=0;
   if(overT>1.5&&!police){police={z:pos-35,x,t:0,stop:0};say('🚓 Hız sınırını aştın! Dur!',3)}
   if(police){const p=police;p.t+=dt;const gap=pos-p.z;p.z+=Math.min(v+(gap>9?9:0),gap>6.5?99:v)*dt;if(v<1)p.z=Math.min(pos-6.5,p.z+8*dt);p.x+=(x-p.x)*Math.min(1,dt*1.5);
     if(Math.floor(p.t*2.2)!==Math.floor((p.t-dt)*2.2)&&audio&&o.sound)beep(Math.floor(p.t*2.2)%2?760:980,audio.currentTime,.4,'triangle',.05);
@@ -1012,7 +1042,7 @@ function extras(dt){
     if(p.stop>1.2){if(!admin)S.money=Math.max(0,S.money-100);say('🚓 Ceza: 100 ₺',3);police=null;overT=0}
     else if(p.t>35){say('Polisten kaçtın 😅',3);police=null;overT=-20}}
   // makam / ambulans / polis geçişi
-  if(!vip&&!police&&(vipT-=dt)<0&&v>8){const kind=['ambulans','polis','makam'][Math.random()*3|0];vip={kind,z:pos-55,l:Math.max(0,Math.min(2,Math.round(x/3.6)+1)),t:0,paid:false};vip.x=LANES[vip.l];say(`🚨 Arkadan ${kind} geliyor, yol ver!`,3)}
+  if(!vip&&!police&&!chase&&(vipT-=dt)<0&&v>8){const kind=['ambulans','polis','makam'][Math.random()*3|0];vip={kind,z:pos-55,l:Math.max(0,Math.min(2,Math.round(x/3.6)+1)),t:0,paid:false};vip.x=LANES[vip.l];say(`🚨 Arkadan ${kind} geliyor, yol ver!`,3)}
   if(vip){const q=vip;q.t+=dt;const gap=pos-q.z,blocked=gap>0&&gap<9&&Math.abs(q.x-x)<2;q.z+=(blocked?v:v+9)*dt;
     if(Math.floor(q.t*3)!==Math.floor((q.t-dt)*3)&&audio&&o.sound&&Math.abs(gap)<60)beep(Math.floor(q.t*3)%2?620:830,audio.currentTime,.3,'sine',.05);
     if(!q.paid&&q.z>pos+5){q.paid=true;S.money+=100;say('🙏 Saygıdan +100 ₺',2.5)}
@@ -1098,7 +1128,32 @@ function cockpitExtras(px,x_){
 window.claude?.use?.('user').then(async u=>{if(u&&await u.isOwner()){admin=true;S.money=999999999;if(state==='garage')renderGarage()}}).catch(()=>{});
 /* ====== diller: TR (asıl), EN, AZ, RU, DE ====== */
 const LANGS={tr:'Türkçe',en:'English',az:'Azərbaycanca',ru:'Русский',de:'Deutsch'};
-const DICT=`Toplam: {} km|Total: {} km|Cəmi: {} km|Всего: {} км|Gesamt: {} km
+const DICT=`Nasıl yola çıkıyorsun?|How will you drive?|Necə yola çıxırsan?|Как поедешь?|Wie fährst du los?
+Serbest sürüş|Free drive|Sərbəst sürüş|Свободная езда|Freie Fahrt
+Sonsuz yol, para topla|Endless road, earn money|Sonsuz yol, pul topla|Бесконечная дорога|Endlose Straße, Geld sammeln
+Taksi|Taxi|Taksi|Такси|Taxi
+Yolcu al, hedefe götür|Pick up and drop off|Sərnişin götür, apar|Забери и отвези пассажира|Fahrgast abholen und bringen
+Araba ya da motorla yolcu taşı|Ride-share by car or bike|Maşın və ya motosikletlə sərnişin daşı|Подвози на машине или мото|Mitfahrer per Auto oder Motorrad
+Tırcılık|Trucking|TIR işi|Грузоперевозки|Transport
+Yük al, teslim et|Load and deliver|Yük götür, çatdır|Загрузи и доставь|Laden und liefern
+Polis ol|Be the police|Polis ol|Будь полицией|Sei die Polizei
+Kaçan hırsızı yakala|Catch the thief|Qaçan oğrunu tut|Поймай вора|Fang den Dieb
+Hırsız ol|Be the thief|Oğru ol|Будь вором|Sei der Dieb
+Polisten 60 saniye kaç|Escape police for 60 seconds|Polisdən 60 saniyə qaç|Убегай 60 секунд|60 Sekunden entkommen
+Vazgeç|Cancel|İmtina|Отмена|Abbrechen
+Önce tırı satın al|Buy the truck first|Əvvəlcə TIR al|Сначала купи фуру|Erst den LKW kaufen
+🚓 Hırsız kaçıyor, yakala!|🚓 The thief is running, catch him!|🚓 Oğru qaçır, tut!|🚓 Вор убегает, лови!|🚓 Der Dieb flieht!
+🦹 Polis peşinde, kaç!|🦹 Police behind you, run!|🦹 Polis arxandadır, qaç!|🦹 Полиция сзади, беги!|🦹 Polizei hinter dir!
+✅ Hırsızı yakaladın! +300 ₺|✅ Thief caught! +300 ₺|✅ Oğrunu tutdun! +300 ₺|✅ Вор пойман! +300 ₺|✅ Dieb gefasst! +300 ₺
+Hırsız kaçtı 😕|The thief escaped 😕|Oğru qaçdı 😕|Вор ушёл 😕|Der Dieb ist weg 😕
+🚓 Yakalandın!|🚓 Busted!|🚓 Tutuldun!|🚓 Пойман!|🚓 Erwischt!
+✅ Polisten kaçtın! +300 ₺|✅ You escaped! +300 ₺|✅ Polisdən qaçdın! +300 ₺|✅ Ты ушёл! +300 ₺|✅ Entkommen! +300 ₺
+Hırsız: {} m|Thief: {} m|Oğru: {} m|Вор: {} м|Dieb: {} m
+Yakalama %{}|Catch {}%|Tutma %{}|Захват {}%|Fangen {}%
+🦹 Kaç! Polis: {} m|🦹 Run! Police: {} m|🦹 Qaç! Polis: {} m|🦹 Беги! Полиция: {} м|🦹 Lauf! Polizei: {} m
+{} sn|{} s|{} san|{} с|{} s
+🎵 Kendi müziğin|🎵 Your music|🎵 Öz musiqin|🎵 Твоя музыка|🎵 Deine Musik
+Toplam: {} km|Total: {} km|Cəmi: {} km|Всего: {} км|Gesamt: {} km
 Nasıl oynanır|How to play|Necə oynanır|Как играть|Anleitung
 Ödül {}|Reward {}|Mükafat {}|Награда {}|Bonus {}
 Hesap|Account|Hesab|Аккаунт|Konto
@@ -1371,11 +1426,21 @@ function moto3d(x,z,o,solo){
   for(const wz of[-.78,.72]){const wm=M(base,T(0,.34,wz),Rx(-(o.spin||0)),Sc(.75,1,1));draw(tyre,wm,[.008,.008,.009],{r:.85});draw(rim,wm,lin(o.rim||'#bfc5ce'),{r:.22,m:1})}
   for(const s of[-.09,.09]){B(s,.66,-.66,.04,.7,.04,[.5,.52,.56],{m:1,r:.2},.42);B(s,.4,.45,.05,.08,.62,blk,{m:.6,r:.4})}
   B(0,.46,-.02,.26,.3,.66,[.07,.072,.08],{m:.9,r:.3});
-  E(0,.86,-.2,.19,.17,.36,col,paint);B(0,.83,.28,.24,.09,.56,blk,{r:.8});E(0,.86,.62,.14,.11,.3,col,paint);
-  E(0,.82,-.6,.2,.24,.22,col,paint);B(0,1.04,-.66,.24,.18,.03,[.012,.02,.035],{r:.05,coat:1},-.5);
+  const lit={r:.1,em:[5,4.4,3]},tl=o.brake?[7,.12,.05]:[1.6,.02,.01];
+  B(0,.83,.28,.24,.09,.56,blk,{r:.8});
+  if(o.bi===8){ /* çıplak tarz: yuvarlak far, düz sele */
+    E(0,.9,-.18,.2,.19,.34,col,paint);E(0,.93,-.72,.14,.14,.12,[.55,.57,.62],{r:.15,m:1});E(0,.93,-.82,.1,.1,.04,[.8,.8,.75],lit);
+    B(0,.82,.6,.26,.12,.34,col,paint);B(0,.74,.86,.1,.05,.24,blk);B(0,.82,.79,.16,.07,.04,[.3,.004,.004],{em:tl});B(0,1.0,.68,.2,.04,.2,[.5,.52,.56],{m:1,r:.2});
+  }else if(o.bi===9){ /* sivri sokak tarzı: tek yatay far, yüksek kuyruk */
+    B(0,.9,-.2,.34,.24,.56,col,paint,-.12);B(0,.9,-.66,.3,.2,.2,col,paint,-.35);B(0,.93,-.78,.22,.035,.04,[.8,.8,.75],lit,-.35);
+    B(0,.3,-.05,.24,.14,.62,col,paint);B(0,.92,.62,.2,.12,.4,col,paint,-.3);B(0,1.02,.84,.14,.04,.06,[.3,.004,.004],{em:tl});
+  }else{ /* yarış tarzı: tam grenaj, çift far */
+    E(0,.86,-.2,.19,.17,.36,col,paint);E(0,.82,-.6,.23,.27,.26,col,paint);B(0,.55,-.3,.34,.34,.55,col,paint);
+    B(0,1.07,-.68,.24,.2,.03,[.012,.02,.035],{r:.05,coat:1},-.55);for(const s of[-.085,.085])B(s,.88,-.85,.11,.045,.04,[.8,.8,.75],lit,.25);
+    E(0,.9,.64,.13,.1,.3,col,paint);B(0,.92,.92,.1,.1,.04,[.3,.004,.004],{em:tl});
+  }
   B(0,1.07,-.48,.66,.035,.04,blk,{r:.4,m:.6});for(const s of[-.34,.34])B(s,1.07,-.47,.1,.06,.06,blk,{r:.9});
-  E(0,.86,-.79,.09,.08,.05,[.8,.8,.75],{r:.1,em:[5,4.4,3]});B(0,.86,.91,.14,.07,.04,[.3,.004,.004],{em:o.brake?[7,.12,.05]:[1.6,.02,.01]});
-  for(const s of[-1,1])if(o.blink===s)B(s*.18,.82,.88,.07,.07,.05,[1,.4,0],{em:[9,3,0]});
+  for(const s of[-1,1])if(o.blink===s||o.blink===2)B(s*.18,.82,.88,.07,.07,.05,[1,.4,0],{em:[9,3,0]});
   draw(tyre,M(base,T(.2,.4,.62),Ry(1.5708),Sc(1.3,.2,.2)),[.3,.3,.32],{r:.2,m:1});
   if(o.neon){const n=lin(o.neon).map(a=>a*7);for(const s of[-.16,.16])B(s,.28,0,.02,.02,.9,[0,0,0],{em:n})}
   if(o.bi!=null)for(const s of[-1,1])draw(quadM,M(base,T(s*.2,.88,-.2),Ry(s*1.5708),Sc(.17,.17,1)),[1,1,1],{kind:2,map:badgeTex(o.bi),em:[.7,.7,.7]});
@@ -1405,7 +1470,7 @@ function truck3d(x,z,o){
   B(0,1.25,-3.67,1.2,.5,.03,blk,{m:.8,r:.3});B(0,.7,-3.6,2.34,.32,.3,blk);
   B(0,.85,.2,1.5,.25,7,blk,{r:.6});B(0,2.15,.95,2.36,2.3,5.4,[.62,.64,.68],{r:.45,m:.3,dirt:o.dirt||0});
   for(const s of[-1,1]){B(s*1.19,1.55,.95,.02,.3,5.4,col,paint);for(let k=0;k<6;k++)B(s*1.19,2.35,-1.4+k*.94,.015,1.7,.05,[.3,.31,.34],{m:.6})}
-  for(const s of[-1,1]){B(s*.8,.85,3.66,.4,.16,.05,[.3,.004,.004],{em:o.brake?[7,.12,.05]:[1.6,.02,.01]});if(o.blink===s)B(s*1.1,.85,3.67,.14,.16,.05,[1,.4,0],{em:[9,3,0]});
+  for(const s of[-1,1]){B(s*.8,.85,3.66,.4,.16,.05,[.3,.004,.004],{em:o.brake?[7,.12,.05]:[1.6,.02,.01]});if(o.blink===s||o.blink===2)B(s*1.1,.85,3.67,.14,.16,.05,[1,.4,0],{em:[9,3,0]});
     for(const wz of[-2.8,1.9,3]){const wm=M(base,T(s*1.05,.48,wz),Rx(-(o.spin||0)),Sc(1.1,1.4,1.4));draw(tyre,wm,[.008,.008,.009],{r:.85});draw(rim,wm,lin(o.rim||'#bfc5ce'),{r:.22,m:1})}}
   draw(quadM,M(base,T(0,.66,3.72),Sc(.54,.14,1)),[1,1,1],{kind:2,map:label(o.name||'34 TIR 34','#f4f4f4','#111'),em:[.5,.5,.5]});
 }
@@ -1413,7 +1478,7 @@ function truck3d(x,z,o){
 let job=null,jobCrash=0;
 const JOBS={taxi:['🚕 Taksi',i=>!isMoto(i)&&!isTruck(i),'Her arabayla'],tag:['🛵 Tag',i=>!isTruck(i),'Araba ve motorla'],truck:['🚚 Tırcılık',i=>isTruck(i),'Sadece tırla']};
 const awayFromStation=p=>{const r=((p-nextSt)%EVERY+EVERY)%EVERY;return r<200||r>EVERY-200?p+420:p};
-function startJob(k){if(state==='garage'){$('start').click();if(state!=='drive')return}job={k,stage:0,at:awayFromStation(pos+260)};jobCrash=0;$('jobs').classList.add('hide');say(k==='truck'?'Yük deposuna git':'Yolcu bekliyor, onu al',3)}
+function startJob(k){if(state==='garage'){if(!owned(S.car,bodyOf(S.car))||back==='station')return;go()}chase=null;job={k,stage:0,at:awayFromStation(pos+260)};jobCrash=0;$('jobs').classList.add('hide');say(k==='truck'?'Yük deposuna git':'Yolcu bekliyor, onu al',3)}
 function renderJobs(){
   $('joblist').innerHTML='';
   for(const[k,[n,ok,note]]of Object.entries(JOBS)){const b=btn('joblist',`${n} — ${note}`,()=>startJob(k),job&&job.k===k,!ok(S.car));b.classList.add('big2')}
@@ -1421,7 +1486,7 @@ function renderJobs(){
 }
 function jobTick(){
   const el=$('job');if(job&&!JOBS[job.k][1](S.car))job=null;
-  el.classList.toggle('hide',!job);if(!job)return;
+  if(!chase)el.classList.toggle('hide',!job);if(!job)return;
   const d=job.at-pos;
   if(d<-14){job.at=awayFromStation(pos+320);say('Geçtin! Noktayı ileri aldım',2.5)}
   if(Math.abs(d)<9&&x>2.2&&v*3.6<18){
@@ -1469,13 +1534,99 @@ function walkScene(){
   if(w.hose){const a=[9.55,1.4,-6],b=[w.x+Math.cos(w.yaw)*.3,1,z-Math.sin(w.yaw)*.3],mid=[(a[0]+b[0])/2,.25,(a[2]+b[2])/2];limb(a,mid,.035,[.01,.01,.01],{r:.6});limb(mid,b,.035,[.01,.01,.01],{r:.6});block(b[0],b[1],b[2],.12,.14,.24,[.7,.02,.02],{coat:1})}
   draw(cube,M(T(DOOR[0]+.85,1.1,DOOR[1]),Sc(.08,2.2,1.3)),[.02,.05,.08],{r:.05,coat:1,em:[.3,.6,.9]});
 }
+/* ====== sürüş modları, hırsız-polis, müzik çubuğu, farlar ====== */
+let chase=null;
+const intView=()=>state==='garage'&&tab==='int'&&!$('drawer').classList.contains('hide');
+const go=()=>{$('modes').classList.add('hide');if(!started){started=true;newTraffic();say('Gaz’a basılı tut!')}show('drive')};
+const MODES=[
+ ['free','🛣️','Serbest sürüş','Sonsuz yol, para topla','#ffd23f'],
+ ['taxi','🚕','Taksi','Yolcu al, hedefe götür','#ffb26b'],
+ ['tag','🛵','Tag','Araba ya da motorla yolcu taşı','#8fe3a0'],
+ ['truck','🚚','Tırcılık','Yük al, teslim et','#7ed0ff'],
+ ['polis','🚓','Polis ol','Kaçan hırsızı yakala','#8fb2ff'],
+ ['hirsiz','🦹','Hırsız ol','Polisten 60 saniye kaç','#ff9aa8']];
+function renderModes(){
+  const box=$('mgrid');box.innerHTML='';
+  for(const[k,ic,n,d,col]of MODES){const b=document.createElement('button');b.className='px mcard';b.style.background=col;
+    for(const[tag,t]of[['span',ic],['b',n],['small',d]]){const e=document.createElement(tag);e.textContent=t;b.append(e)}
+    b.disabled=(k==='taxi'&&(isMoto()||isTruck()))||(k==='tag'&&isTruck())||((k==='polis'||k==='hirsiz')&&isTruck());
+    b.onclick=()=>pickMode(k);box.append(b)}
+}
+function pickMode(k){
+  job=null;chase=null;
+  if(k==='truck'&&!isTruck()){const i=CARS.findIndex(c=>c.shape==='truck');
+    if(!owned(i,'std')){$('modes').classList.add('hide');S.car=i;upd();toast('Önce tırı satın al');return}
+    S.car=i;my().body='std';upd()}
+  go();
+  if(k==='taxi'||k==='tag'||k==='truck')startJob(k);
+  if(k==='polis'){chase={role:'polis',z:pos+55,x:0,l:1,t:0,hold:0,lt:3};say('🚓 Hırsız kaçıyor, yakala!',3)}
+  if(k==='hirsiz'){chase={role:'hirsiz',z:pos-30,x:x,l:1,t:0,hold:0};say('🦹 Polis peşinde, kaç!',3)}
+}
+function chaseEnd(text,reward){if(reward){S.money+=reward;save()}chase=null;$('job').classList.add('hide');say(text,3.5)}
+function chaseTick(dt){
+  if(!chase)return;const c=chase,top=Math.max(14,topOf()/3.6*map().max),el=$('job');
+  if(isTruck()){chase=null;return}
+  const moving=v>2;if(moving)c.t+=dt;el.classList.remove('hide');
+  if(Math.floor(performance.now()/420)!==Math.floor((performance.now()-dt*1000)/420)&&opt().sound&&audio&&moving)beep(Math.floor(performance.now()/420)%2?760:980,audio.currentTime,.35,'triangle',.035);
+  if(c.role==='polis'){
+    const d=c.z-pos;
+    if(moving)c.z+=Math.min(top*.74,d>110?v*.8+2:d<22?v+3:top*.55)*dt;else if(c.t>0)c.z+=2*dt;
+    if((c.lt-=dt)<0){c.lt=2.5+Math.random()*2.5;c.l=Math.random()*3|0}
+    c.x+=(LANES[c.l]-c.x)*Math.min(1,dt*1.4);
+    c.hold=d<11&&d>-6&&Math.abs(c.x-x)<3?c.hold+dt:Math.max(0,c.hold-dt);
+    if(c.hold>2.5)return chaseEnd('✅ Hırsızı yakaladın! +300 ₺',300);
+    if(c.t>90)return chaseEnd('Hırsız kaçtı 😕',0);
+    el.textContent=`🚓 Hırsız: ${Math.max(0,Math.round(d))} m · Yakalama %${Math.min(100,Math.round(c.hold/2.5*100))} · ${Math.max(0,Math.ceil(90-c.t))} sn`;
+  }else{
+    const gap=pos-c.z;
+    c.z+=(gap>45?v+7:gap>8?Math.min(top*.78,v+2.5):Math.max(0,v*.97+(v<top*.5?2.5:-1.5)))*dt;
+    if(!moving&&c.t>0)c.z=Math.min(pos-6,c.z+9*dt);
+    c.x+=(x-c.x)*Math.min(1,dt*1.2);
+    c.hold=gap<8.5&&c.t>2?c.hold+dt:Math.max(0,c.hold-dt);
+    if(c.hold>2.5)return chaseEnd('🚓 Yakalandın!',0);
+    if(c.t>60)return chaseEnd('✅ Polisten kaçtın! +300 ₺',300);
+    el.textContent=`🦹 Kaç! Polis: ${Math.max(0,Math.round(gap))} m · ${Math.max(0,Math.ceil(60-c.t))} sn`;
+  }
+}
+function chaseScene(px,cock){
+  if(!chase||state==='garage')return;const z=-(chase.z-pos);
+  if(chase.role==='polis'){
+    if(z<20&&z>-300)car3d(chase.x,z,{shape:'coupe',paint:'#141416',name:'HIRSIZ',spin,rim:'#d4a017'});
+    if(!cock&&!isMoto()){const s=shapeOf(S.car,my().body);lightbar(px,s==='suv'?2.1:s==='cabrio'?1.35:s==='van'||s==='mpv'?1.95:1.62,.3,[1,.02,.02],[.02,.1,1])}
+  }else if(z<40)emergency({kind:'polis',x:chase.x,z:chase.z});
+}
+/* her markaya kendine özgü far ve stop tasarımı */
+function lamps(i,s,blk,front,back,hy,ty,brake){
+  const W_=[.85,.85,.75],he={r:.1,em:[4,3.6,2.6]},re=brake?{r:.2,coat:1,em:[7,.12,.05]}:{r:.2,coat:1,em:[1.6,.02,.01]},red=[.3,.004,.004],
+    h=(x_,y,w,hh)=>blk(s*x_,hy+y,front,w,hh,.05,W_,he),t=(x_,y,w,hh)=>blk(s*x_,ty+y,back,w,hh,.05,red,re);
+  switch(i){
+    case 0:h(.6,.05,.4,.04);h(.6,-.05,.3,.04);t(.62,.035,.38,.04);t(.62,-.045,.38,.04);break;
+    case 1:for(const k of[0,1,2])h(.44+k*.15,k*.018,.09,.08);t(.66,0,.42,.07);t(.83,-.08,.08,.12);break;
+    case 2:h(.62,.02,.46,.045);h(.28,.02,.18,.012);t(.45,0,.9,.05);break;
+    case 3:h(.54,0,.13,.12);h(.72,0,.13,.12);t(.66,0,.22,.18);break;
+    case 4:for(const k of[0,1,2,3])h(.45+k*.11,k*.028,.11,.06);for(const k of[0,1,2])t(.55+k*.13,k*.04,.13,.06);break;
+    case 5:h(.64,.02,.16,.17);h(.64,-.11,.09,.05);t(.7,.02,.14,.34);break;
+    default:h(.62,0,.42,.18);t(.6,0,.34,.14);t(.83,0,.09,.14)}
+}
+/* müzik çubuğu */
+let lastTrack='arabesk';
+const TK=()=>Object.keys(TRACKS);
+function skip(d){const k=TK();startMusic(k[(k.indexOf(playing||lastTrack)+d+k.length)%k.length])}
+$('pprev').onclick=()=>skip(-1);$('pnext').onclick=()=>skip(1);
+$('pplay').onclick=()=>{if(playing||myAudio){stopMusic();renderMusic()}else startMusic(lastTrack)};
+function playerUI(){
+  if(playing)lastTrack=playing;
+  const n=myAudio?'🎵 Kendi müziğin':TRACKS[playing||lastTrack][0],b=playing||myAudio?'⏸':'▶';
+  if($('pname').dataset.n!==n){$('pname').dataset.n=n;$('pname').textContent=n}
+  if($('pplay').textContent!==b)$('pplay').textContent=b;
+}
 /* ---------- ekranlar ---------- */
 function show(s){
   state=s;for(const k in keys)keys[k]=false;
   document.querySelectorAll('[data-k]').forEach(b=>b.classList.remove('on'));axis=0;held.clear();
   $('garage').classList.toggle('hide',s!=='garage');$('station').classList.toggle('hide',s!=='station');
-  for(const id of['hud','steer','pedal','nos','horn','tools','limit'])$(id).classList.toggle('hide',s!=='drive');
-  $('gears').classList.toggle('hide',s!=='drive'||!opt().manual);$('walkui').classList.toggle('hide',s!=='walk');$('job').classList.toggle('hide',s!=='drive'||!job);
+  for(const id of['hud','steer','pedal','nos','horn','tools','limit','sigs','flashb','player'])$(id).classList.toggle('hide',s!=='drive');
+  $('gears').classList.toggle('hide',s!=='drive'||!opt().manual);$('walkui').classList.toggle('hide',s!=='walk');$('job').classList.toggle('hide',s!=='drive'||!job&&!chase);if(s==='station'||s==='walk')chase=null;
   for(const k of['wipe','peek'])document.querySelector(`[data-k=${k}]`).classList.toggle('hide',isMoto());$('melon').classList.toggle('hide',s!=='melon');$('tow').classList.add('hide');if(s!=='drive'&&s!=='melon'&&s!=='walk'){$('msg').textContent='';msgT=0}
   if(s==='garage')renderGarage();
 }
@@ -1499,9 +1650,10 @@ $('start').onclick=()=>{
   const b_=bodyOf(S.car);
   if(!owned(S.car,b_)){const cost=priceOf(S.car,b_);if(S.money>=cost){S.money-=cost;S.owned[S.car+':'+b_]=1;upd()}return}
   if(back==='station'){back='drive';openStation();return}
-  if(!started){started=true;newTraffic();say('Gaz’a basılı tut!')}
-  show('drive');
+  if(!job&&!chase){renderModes();$('modes').classList.remove('hide');return}
+  go();
 };
+$('mcancel').onclick=()=>$('modes').classList.add('hide');
 $('menu').onclick=()=>{if(v>1){say('Garaj için önce dur (Fren)');return}back='drive';show('garage')};
 $('cam').onclick=()=>{inside=!inside;};
 $('gfx').onclick=()=>{hq=!hq;$('gfx').textContent=hq?'✨':'⚡';say(hq?'Yüksek grafik':'Hızlı grafik',1.5)};
@@ -1549,7 +1701,7 @@ function loop(t){
   const raw=Math.min(.2,(t-last)/1000),dt=Math.max(0,Math.min(.05,raw));last=t;
   engine();if(state!=='garage'){
     if(state==='drive'){
-      update(dt);if(state==='drive'){extras(dt);jobTick()}$('gnum').textContent=gear;document.querySelector('[data-k=sigL]').classList.toggle('lit',sig<0&&t%760<380);document.querySelector('[data-k=sigR]').classList.toggle('lit',sig>0&&t%760<380);
+      update(dt);if(state==='drive'){extras(dt);jobTick();chaseTick(dt)}$('gnum').textContent=gear;document.querySelector('[data-k=sigL]').classList.toggle('lit',(sig<0||sig===2)&&t%760<380);document.querySelector('[data-k=sigR]').classList.toggle('lit',sig>0&&t%760<380);document.querySelector('[data-k=haz]').classList.toggle('lit',sig===2&&t%760<380);playerUI();
       if(msgT>0&&(msgT-=dt)<=0)$('msg').textContent='';
       const m=my(),f=m.fuel/tankMax();
       $('spd').textContent=Math.round(v*3.6);drawWheelUI();drawMini();$('nosv').textContent=Math.round(nitro*100)+'%';$('money').textContent=admin?'∞ ₺':Math.floor(S.money)+' ₺';
