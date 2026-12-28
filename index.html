@@ -33,7 +33,7 @@ button:disabled{opacity:.4}
 .ctl{position:fixed;bottom:12px;display:flex;gap:10px;align-items:flex-end}
 .ctl [data-k]{touch-action:none;cursor:pointer}
 #steer{left:10px}#pedal{right:10px}
-#swc{width:min(150px,40vw);aspect-ratio:1;touch-action:none;filter:drop-shadow(0 3px 6px #000)}
+#swc{width:150px;aspect-ratio:1;touch-action:none;filter:drop-shadow(0 3px 6px #000)}
 #arrows{display:flex;gap:10px}
 .ctl button{border-radius:50%;width:68px;height:68px;background:#0009;border-color:#fff5;font-size:22px;font-weight:800}
 .ctl button.on{background:#ffc62ecc}
@@ -42,7 +42,7 @@ button:disabled{opacity:.4}
 #brakeP{width:74px;height:66px}#gasP{width:52px;height:112px}
 .side{position:fixed;width:58px;height:58px;border-radius:50%;background:#000a;border:2px solid #fff6;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:20px;font-weight:800;touch-action:none}
 .side small{font-size:10px}.side.on{background:#2d8cffcc}
-#nos{right:14px;bottom:140px}#horn{left:14px;bottom:calc(min(150px,40vw) + 24px)}
+#nos{right:14px;bottom:140px}#horn{left:14px;bottom:calc(150px + 24px)}
 #tools{position:fixed;top:174px;right:8px;display:flex;gap:4px}
 #tools div{width:40px;height:38px;border-radius:10px;background:#000a;border:2px solid #fff4;display:flex;align-items:center;justify-content:center;font-size:17px;touch-action:none}
 #tools div.on,#tools div.lit{background:#2fbf4a}
@@ -50,9 +50,11 @@ button:disabled{opacity:.4}
 #gears{position:fixed;right:80px;bottom:140px;display:flex;flex-direction:column;align-items:center;gap:2px;text-shadow:0 1px 3px #000}
 #gears div{width:52px;height:38px;border-radius:10px;background:#000a;border:2px solid #fff6;display:flex;align-items:center;justify-content:center;touch-action:none}
 #gears div.on{background:#ffc62e}
-@media(orientation:landscape) and (max-height:540px){
- #tools{top:52px!important;right:90px!important}#limit{top:104px!important}#msg{top:100px!important}
- #gears{right:150px!important;bottom:8px!important}#tow{bottom:120px!important}}
+.land #tools{top:52px!important;right:90px!important}
+.land #limit{top:104px!important}
+.land #msg{top:100px!important}
+.land #gears{right:150px!important;bottom:8px!important}
+.land #tow{bottom:120px!important}
 #tow{position:fixed;left:20px;right:20px;bottom:185px;max-width:400px;margin:auto}
 </style>
 <div id="hud" class="hide">
@@ -94,27 +96,26 @@ h1{font-size:24px}h3{font-size:14px;margin:14px 0 6px;color:#9fb0d0}
 input[type=color]{width:44px;height:36px;border:0;background:none}
 .note{font-size:13px;color:#9fb0d0;margin:8px 0}
 </style>
-<style>#garage{top:42%;background:#141821e8;border-radius:18px 18px 0 0}@media(orientation:landscape){#garage{top:0;right:auto;width:52%;border-radius:0}}</style>
-<style>
-#garage{display:flex;flex-direction:column;padding:10px 12px}
-#garage .wrap{flex:1;display:flex;flex-direction:column;min-height:0;width:100%}
-#scroll{flex:1;overflow-y:auto;min-height:0;padding-bottom:6px}
-#top{display:flex;justify-content:space-between;align-items:center}
-h1{font-style:italic;font-size:15px}.hbtns button,#gmoney{padding:6px 8px;white-space:nowrap;font-size:14px}h1{line-height:1.1}.hbtns{display:flex;gap:5px;align-items:center}
-#gmoney{background:linear-gradient(#ffd95a,#f0a500);color:#201600;font-weight:800;border-radius:20px;padding:6px 14px}
-.strip{display:flex;gap:6px;overflow-x:auto;padding:6px 0;flex:none}.strip button{flex:none}
-#cars button{display:flex;flex-direction:column;align-items:center;min-width:74px;font-size:12px;font-weight:700}
-#cars img{width:36px;height:36px}
-#tabs button,#bodies button{flex:1;padding:7px 4px;font-size:13px;font-weight:700}
-#garage button.on{background:linear-gradient(#2d6cdf,#1a3f8c);border-color:#ffc62e}
-#start{flex:none;font-style:italic;font-size:22px;background:linear-gradient(#ffd95a,#ff8a00);box-shadow:0 4px 0 #8a4600}
-</style>
-<div class="panel" id="garage"><div class="wrap">
-  <div id="top"><h1>OTOBAN SÜRÜŞÜ</h1><div class="hbtns"><button id="gift" aria-label="Günlük ödül">🎁</button><button id="help" aria-label="Nasıl oynanır">❓</button><button id="acc" class="hide" aria-label="Hesap">👤</button><button id="gmus" aria-label="Müzik">🎵</button><div id="gmoney"></div></div></div>
-  <div class="strip" id="cars"></div>
-  <div class="strip" id="bodies"></div>
-  <div class="note" id="stats"></div>
-  <div class="strip" id="tabs"></div>
+
+<div id="garage">
+  <div id="gleft">
+    <h1><span>OTOBAN</span> <em>SÜRÜŞÜ</em></h1>
+    <div id="board"><b id="gmoney"></b><span id="total"></span></div>
+    <div class="g3"><button class="px" id="help">❓<small>Nasıl oynanır</small></button><button class="px" id="gift"></button><button class="px hide" id="acc">👤<small>Hesap</small></button></div>
+    <button class="px wide" id="mapbtn"></button>
+    <div class="g2"><button class="px" data-open="chr">🧍 Karakter</button><button class="px" data-open="set">⚙️ Ayar</button></div>
+    <button class="px blue" id="online">🌐 Çevrimiçi</button>
+  </div>
+  <div id="gright">
+    <div class="g2"><button class="px" id="gmus">🎵 Müzik</button><button class="px red" data-open="jobs">📱 Görevler</button></div>
+    <div id="card"><button class="px" id="prev" aria-label="Önceki araç">◀</button><div><img id="cbadge" alt=""><b id="cname"></b></div><button class="px" id="next_" aria-label="Sonraki araç">▶</button></div>
+    <div class="note" id="stats"></div>
+    <div class="strip" id="bodies"></div>
+    <div class="g3"><button class="px" data-open="paint">🎨 Boya</button><button class="px green" data-open="mod">🔧 Modifiye</button><button class="px" data-open="int" id="intbtn">🪑 İç</button></div>
+    <button id="start" class="px">BAŞLA ▶</button>
+  </div>
+  <div id="drawer" class="hide"><div id="dhead"><div class="strip" id="tabs"></div><button class="px red" id="dclose" aria-label="Kapat">✕</button></div>
+  <div class="strip hide" id="cars"></div>
   <div id="scroll">
     <div data-tab="map"><div class="row" id="maps"></div><p class="note">Benzinliğe girmek için tabelayı görünce en sağa geç. Yakın geçişler para kazandırır.</p></div>
     <div data-tab="paint"><h3>Kaporta</h3><div class="row" id="paint"></div><h3>Jant</h3><div class="row" id="rims"></div><h3>Neon</h3><div class="row" id="neon"></div></div>
@@ -124,8 +125,39 @@ h1{font-style:italic;font-size:15px}.hbtns button,#gmoney{padding:6px 8px;white-
     <div data-tab="int"><h3>İç renk (koltuk, torpido)</h3><div class="row" id="icol"></div><h3>İç dekor</h3><div class="row" id="trim"></div><h3>Ayna süsü</h3><div class="row" id="hang"></div><h3>Süs rengi</h3><div class="row" id="hcol"></div><h3>Yan koltuk</h3><div class="row" id="pass"></div><h3>Aksesuar</h3><div class="row" id="accs"></div><p class="note">İç kamerada 👀 ile yan koltuğa bakabilirsin.</p></div>
     <div data-tab="mod"><div class="row" id="mods"></div><h3>Arka cam yazısı</h3><input id="rtext" maxlength="18" placeholder="Yazını buraya yaz" aria-label="Arka cam yazısı"></div>
   </div>
-  <button class="big" id="start">BAŞLA ▶</button>
-</div></div>
+  </div>
+</div>
+
+<style>
+#garage{position:fixed;inset:0;pointer-events:none}
+#gleft,#gright,#drawer{pointer-events:auto;position:absolute;top:0;bottom:0;overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:6px}
+#gleft{left:0;width:min(250px,37%)}#gright{right:0;width:min(250px,37%)}
+#gleft>*,#gright>*{flex:none}
+.px,#card,#board{border-radius:0;clip-path:polygon(0 5px,5px 5px,5px 0,calc(100% - 5px) 0,calc(100% - 5px) 5px,100% 5px,100% calc(100% - 5px),calc(100% - 5px) calc(100% - 5px),calc(100% - 5px) 100%,5px 100%,5px calc(100% - 5px),0 calc(100% - 5px))}
+button.px{background:#fff3de;color:#1d1a3a;border:0;font-weight:800;font-size:13px;padding:8px 6px;box-shadow:inset 0 -4px 0 #0003}
+button.px:active{filter:brightness(.85)}
+button.px.blue{background:#4cc3ff;font-size:19px;padding:11px}
+button.px.red{background:#c1202c;color:#fff}button.px.green{background:#1f5a40;color:#fff}
+button.px small{display:block;font-size:10px}
+.g2,.g3{display:grid;gap:6px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}
+h1 span,h1 em{text-shadow:2px 2px 0 #000,-1px -1px 0 #000}
+#garage h1{font-size:25px;line-height:1;font-style:italic;font-weight:900}#garage h1 span{color:#ff4038;display:block}#garage h1 em{color:#ffd23f;font-size:18px}
+#board{background:#0f7a48;border:3px solid #e8fff0;padding:7px 12px;display:flex;justify-content:space-between;align-items:center;gap:6px;font-weight:800;font-size:13px}
+#gmoney{background:none;color:#ffe27a;padding:0}
+#card{background:#5a2f22ee;border:3px solid #fff3de;display:flex;align-items:center;justify-content:space-between;padding:6px}
+#card button{width:40px;height:44px}#card div{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:900}#card img{width:34px;height:34px}
+#gright .note{margin:0;color:#ffd23f;font-weight:700;font-size:11px;background:#000a;padding:4px 8px}
+#gright .strip{padding:0;gap:4px;overflow:visible}
+#bodies button{flex:1;padding:7px 2px;font-size:11px;font-weight:800;min-width:0}
+#start{background:#ffc62e;font-size:21px;font-style:italic;padding:12px}
+#drawer{left:0;width:54%;background:#171c2bf2;border-right:3px solid #fff3de}
+#dhead{display:flex;gap:6px;flex:none;align-items:center}#dhead #tabs{flex:1;min-width:0}#dclose{width:42px;height:40px;flex:none}
+#drawer #tabs button{flex:none;font-size:12px;font-weight:700;padding:7px 8px}
+#drawer #scroll{flex:1;overflow-y:auto;min-height:0}
+#garage button.on{background:linear-gradient(#2d6cdf,#1a3f8c);color:#fff;border-color:#ffc62e}
+#toast{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:8;background:#000d;border:2px solid #ffc62e;padding:8px 14px;border-radius:10px;font-weight:800;text-align:center;width:max-content;max-width:80%}
+</style>
+<div id="toast" class="hide"></div>
 
 <style>
 input[type=text],input[type=email],input[type=password],input[type=tel],input[type=url]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;width:100%;font-size:16px;padding:10px;border-radius:10px;border:1px solid #556;background:#0f1218;color:#fff;margin:4px 0}
@@ -134,16 +166,23 @@ input[type=text],input[type=email],input[type=password],input[type=tel],input[ty
 .sheet a{color:#7cc4ff}
 #yt{position:fixed;z-index:4;left:8px;top:40%;width:220px;background:#000;border-radius:10px;overflow:hidden;border:1px solid #fff5}
 #yt iframe{width:100%;height:200px;border:0;display:block}#ytx{width:100%;border-radius:0;padding:3px}
-@media(orientation:landscape) and (max-height:540px){
- .sheet{left:auto;width:min(440px,70%);top:0;max-height:none;border-radius:18px 0 0 18px}
- #garage{display:block;overflow-y:auto}#garage .wrap{display:block}#scroll{overflow:visible}#start{position:sticky;bottom:0}
- #hud{height:100px}#mini{width:74px;height:74px}
- #cam{right:82px;top:0}#mode{right:134px;top:0}#gfx{right:186px;top:0}#menu{right:238px;top:0}#mus{right:290px;top:0}
- #info{top:40px}#msg{top:52px;left:170px;right:110px;font-size:15px}
- #swc{width:128px}#gasP{height:96px}#brakeP{height:60px}.ctl button{width:62px;height:62px}
- #horn{bottom:146px}#nos{bottom:120px}
- #tow{bottom:16px;left:170px;right:170px}
-}
+.land .sheet{left:auto;width:min(440px,70%);top:0;max-height:none;border-radius:18px 0 0 18px}
+.land #hud{height:100px}
+.land #mini{width:74px;height:74px}
+.land #cam{right:82px;top:0}
+.land #mode{right:134px;top:0}
+.land #gfx{right:186px;top:0}
+.land #menu{right:238px;top:0}
+.land #mus{right:290px;top:0}
+.land #info{top:40px}
+.land #msg{top:52px;left:170px;right:110px;font-size:15px}
+.land #swc{width:128px}
+.land #gasP{height:96px}
+.land #brakeP{height:60px}
+.land .ctl button{width:62px;height:62px}
+.land #horn{bottom:146px}
+.land #nos{bottom:120px}
+.land #tow{bottom:16px;left:170px;right:170px}
 </style>
 <div class="sheet hide" id="music">
   <h2>🎵 Müzik <button class="close" aria-label="Kapat">✕</button></h2>
@@ -174,8 +213,8 @@ input[type=text],input[type=email],input[type=password],input[type=tel],input[ty
 #wpad div{height:60px;border-radius:16px;background:#000a;border:2px solid #fff6;display:flex;align-items:center;justify-content:center;font-size:22px;touch-action:none}
 #wpad div.on{background:#ffc62ecc}
 #wpad [data-k=wu]{grid-column:2}#wpad [data-k=wl]{grid-row:2;grid-column:1}#wpad [data-k=wd]{grid-row:2;grid-column:2}#wpad [data-k=wr]{grid-row:2;grid-column:3}
-#wact{position:fixed;right:14px;bottom:40px;max-width:44vw;min-height:74px;padding:12px 16px;border-radius:18px;background:#ffc62e;color:#141821;font-weight:800;display:flex;align-items:center;text-align:center;touch-action:none}
-@media(orientation:landscape) and (max-height:540px){#job{top:92px;left:170px;right:150px}}</style>
+#wact{position:fixed;right:14px;bottom:40px;max-width:300px;min-height:74px;padding:12px 16px;border-radius:18px;background:#ffc62e;color:#141821;font-weight:800;display:flex;align-items:center;text-align:center;touch-action:none}
+.land #job{top:134px;left:170px;right:150px}</style>
 <div class="panel hide" id="station"><div class="wrap">
   <h1>⛽ Benzinlik</h1>
   <p id="sinfo" class="note"></p>
@@ -269,6 +308,8 @@ function renderGarage(){
   if(isMoto()||isTruck()){my().body='std';if(tab==='int')tab='paint'}
   if(admin)S.money=999999999;$('gmoney').textContent=admin?'👑 ∞ ₺':'🪙 '+Math.floor(S.money)+' ₺';
   for(const[k,n]of Object.entries({map:'🗺️ Harita',paint:'🎨 Boya',mod:'🔧 Modifiye',int:'🪑 İç',chr:'👤 Karakter',set:'⚙️ Ayar'}))if(k!=='int'||!(isMoto()||isTruck()))btn('tabs',n,()=>{tab=k;renderGarage()},tab===k);
+  {const dr=!$('drawer').classList.contains('hide');$('gleft').classList.toggle('hide',dr);$('gright').classList.toggle('hide',dr);
+  $('cname').textContent=car().n;$('cbadge').src=badge(S.car).url;$('mapbtn').textContent=map().n;$('total').textContent=`Toplam: ${Math.floor(S.km||0)} km`;$('intbtn').disabled=isMoto()||isTruck()}
   document.querySelectorAll('[data-tab]').forEach(e=>e.classList.toggle('hide',e.dataset.tab!==tab));
   for(const[k,n]of Object.entries(BODIES))if(k==='std'||!(isMoto()||isTruck()))btn('bodies',owned(S.car,k)?n:`${n} 🔒${priceOf(S.car,k)}₺`,()=>{my().body=k;upd()},bodyOf(S.car)===k);
   const has=owned(S.car,bodyOf(S.car)),cost=priceOf(S.car,bodyOf(S.car));
@@ -293,7 +334,7 @@ function renderGarage(){
     set('pass','Boş','pass','',m);set('pass','👨 Dayı','pass','dayi',m);set('pass','👱‍♀️ Diva','pass','diva',m);
   btn('accs','💻 Laptop',()=>{m.laptop=!m.laptop;upd()},m.laptop);btn('accs','🔫 Su tabancası',()=>{m.toy=!m.toy;upd()},m.toy);
   $('rtext').value=o.text||'';$('rtext').disabled=!owned(S.car,bodyOf(S.car));
-  const g=S.gift||{n:0,last:''};$('gift').textContent=g.last===today()?'🎁✓':`🎁${g.n%7+1}`;$('gift').disabled=g.last===today()}
+  const g=S.gift||{n:0,last:''};$('gift').innerHTML=`🎁<small>${g.last===today()?'✓':'Ödül '+(g.n%7+1)}</small>`;$('gift').disabled=g.last===today()}
   {const c=chr(),set=(id,key,val,text,col)=>{const b=btn(id,text,()=>{c[key]=val;upd()},c[key]===val);if(col){b.classList.add('sw');b.style.background=col;b.setAttribute('aria-label',col)}};
   set('cg','g','erkek','👦 Erkek');set('cg','g','kiz','👧 Kız');
   for(const[id,key]of[['cshirt','shirt'],['cpants','pants'],['chair','hair'],['chc','hc']])CHR[key].forEach(v_=>set(id,key,v_,'',v_));
@@ -305,10 +346,16 @@ function renderGarage(){
   }
 }
 function upd(){save();renderGarage()}
+let toastT=0;const toast=t=>{$('toast').textContent=t;$('toast').classList.remove('hide');clearTimeout(toastT);toastT=setTimeout(()=>$('toast').classList.add('hide'),2600)};
+const drawer=(k)=>{if(k)tab=k;$('drawer').classList.toggle('hide',!k);if(!k)tab='map';renderGarage()};
+for(const b of document.querySelectorAll('[data-open]'))b.onclick=()=>{if(b.dataset.open==='jobs'){renderJobs();openSheet('jobs')}else drawer(b.dataset.open)};
+$('dclose').onclick=()=>drawer(null);$('mapbtn').onclick=()=>drawer('map');
+$('prev').onclick=()=>{S.car=(S.car+CARS.length-1)%CARS.length;upd()};$('next_').onclick=()=>{S.car=(S.car+1)%CARS.length;upd()};
+$('online').onclick=()=>toast('Çevrimiçi yakında geliyor!');
 $('rtext').onchange=()=>{opt().text=$('rtext').value.trim();save()};
 $('gift').onclick=()=>{const g=S.gift||(S.gift={n:0,last:''});if(g.last===today())return;const d=g.n%7+1;g.n++;g.last=today();let t;
   if(d<6){S.money+=d*100;t=`${d*100} ₺ kazandın`}else{const i=d===6?5:0;if(S.owned[i+':std']){S.money+=600;t='Araban zaten var, 600 ₺ kazandın'}else{S.owned[i+':std']=1;t=CARS[i].n+' Standart senin oldu!'}}
-  upd();$('stats').textContent='🎁 '+t};
+  upd();toast('🎁 '+t)};
 $('help').onclick=()=>$('howto').classList.remove('hide');$('howok').onclick=()=>$('howto').classList.add('hide');
 $('melbuy').onclick=()=>{S.money=Math.max(0,S.money-50);nitro=1;melon=null;driveT=0;show('drive');say('🍈 Afiyet olsun! NOS doldu')};
 $('melrun').onclick=()=>{melon=null;driveT=0;show('drive');v=6;say('🏃 Kaçtın!')};
@@ -351,7 +398,7 @@ function update(dt){
     x+=(7.2-x)*Math.min(1,dt*3);
     if(dist<=8){v=0;openStation();return}
   }
-  pos+=v*dt;
+  pos+=v*dt;S.km=(S.km||0)+v*dt/1000;
   if(!empty&&v>0){
     m.fuel=Math.max(0,m.fuel-v*dt*.0065*(.6+v/55)*(isMoto()?.4:isTruck()?1.8:1));
     S.money+=v*dt*.25;
@@ -691,7 +738,11 @@ function alloc(){RT.forEach(t=>{gl.deleteFramebuffer(t.f);gl.deleteTexture(t.c);
   const d=Math.min(devicePixelRatio||1,1.6)*scale;RW=Math.max(2,W*d|0);RH=Math.max(2,H*d|0);cv.width=RW;cv.height=RH;
   const half=(n,dep)=>target(Math.max(1,RW>>n),Math.max(1,RH>>n),dep);
   RT=[half(0,true),half(0),half(1,true),half(1),half(2),half(3),target(320,80,true),target(200,132,true),target(200,132,true)]}
-function resize(){W=innerWidth;H=innerHeight;alloc()}
+let rot=false;
+function resize(){
+  rot=innerHeight>innerWidth;W=rot?innerHeight:innerWidth;H=rot?innerWidth:innerHeight;
+  const b=document.body.style;b.width=W+'px';b.height=H+'px';b.position='fixed';b.left=b.top='0';b.transformOrigin='0 0';b.transform=rot?`translate(${H}px,0) rotate(90deg)`:'none';
+  document.documentElement.classList.toggle('land',H<=540);alloc()}
 addEventListener('resize',resize);
 
 /* ---------- sahne ---------- */
@@ -871,13 +922,13 @@ function render(dt){
   {const goal=-steer*.45-curve*260+Math.sin(performance.now()/230)*.05*Math.min(1,v/20),h=Math.min(.04,dt);swingV+=((goal-swing)*40-swingV*3)*h;swing+=swingV*h}
   let eye,at,fov;
   if(garage&&tab==='chr'){eye=[0,1.9,land?5.5:8.5];at=[0,.95,0];fov=.75}
-  else if(garage){const a=performance.now()/5000;const R=(land?11:Math.max(8,5.2*H/W+2))*(isTruck()?1.8:1);eye=[Math.sin(a)*R,R*.27,Math.cos(a)*R];at=[0,.7,0];fov=land?.75:.85}
+  else if(garage){const a=performance.now()/5000;const R=(land?($('drawer').classList.contains('hide')?13:11):Math.max(8,5.2*H/W+2))*(isTruck()?1.7:1);eye=[Math.sin(a)*R,R*.27,Math.cos(a)*R];at=[0,.7,0];fov=land?.75:.85}
   else if(state==='walk'&&walk){eye=[walk.x-2.6,5,walk.z+(land?5.5:8)];at=[walk.x+.3,.8,walk.z-1.2];fov=land?.9:1.05}
   else if(inside&&isMoto()){eye=[x,1.52+bump(pos)*.7,.2];at=[x+steer*.3,.95,-3];fov=land?1.05:1.3}
   else if(inside){eye=peek?[x-.55,1.4,.85]:[x-.38,1.27+bump(pos)*.7,.3];at=peek?[x+.35,.92,-.15]:[x-.38+steer*.14,.91,-2.3];fov=land?1.05:1.3}
   else{eye=isTruck()?[x*.85,6,13]:isMoto()?[x*.9,2.5+bump(pos-6)*.5,5.2]:[x*.85,2.9+bump(pos-6)*.5,6.8];at=[x*.92,.85,-4];fov=land?.95:1.15}
   const as=RW/RH,proj=persp(fov,as,.1,600);
-  if(garage){if(land)proj[8]=-.5;else proj[9]=-.56}
+  if(garage){if(!$('drawer').classList.contains('hide'))proj[8]=-.54}
   const VP=mul(proj,look(eye,at)),light=mul(ortho(-24,24,-30,30,1,120),look([-.55*55+2,.42*55,-.35*55-18],[2,0,-18]));
   gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);
   if(inside&&!garage&&frame%4===0){drawGauges();drawNav()}
@@ -1047,7 +1098,19 @@ function cockpitExtras(px,x_){
 window.claude?.use?.('user').then(async u=>{if(u&&await u.isOwner()){admin=true;S.money=999999999;if(state==='garage')renderGarage()}}).catch(()=>{});
 /* ====== diller: TR (asıl), EN, AZ, RU, DE ====== */
 const LANGS={tr:'Türkçe',en:'English',az:'Azərbaycanca',ru:'Русский',de:'Deutsch'};
-const DICT=`OTOBAN SÜRÜŞÜ|HIGHWAY DRIVE|MAGİSTRAL SÜRÜŞÜ|ПОЕЗДКА ПО ТРАССЕ|AUTOBAHNFAHRT
+const DICT=`Toplam: {} km|Total: {} km|Cəmi: {} km|Всего: {} км|Gesamt: {} km
+Nasıl oynanır|How to play|Necə oynanır|Как играть|Anleitung
+Ödül {}|Reward {}|Mükafat {}|Награда {}|Bonus {}
+Hesap|Account|Hesab|Аккаунт|Konto
+🧍 Karakter|🧍 Character|🧍 Personaj|🧍 Персонаж|🧍 Figur
+⚙️ Ayar|⚙️ Settings|⚙️ Ayarlar|⚙️ Настройки|⚙️ Optionen
+🌐 Çevrimiçi|🌐 Online|🌐 Onlayn|🌐 Онлайн|🌐 Online
+🎵 Müzik|🎵 Music|🎵 Musiqi|🎵 Музыка|🎵 Musik
+🎨 Boya|🎨 Paint|🎨 Rəng|🎨 Цвет|🎨 Lack
+🔧 Modifiye|🔧 Tuning|🔧 Tüninq|🔧 Тюнинг|🔧 Tuning
+🪑 İç|🪑 Interior|🪑 Salon|🪑 Салон|🪑 Innen
+Çevrimiçi yakında geliyor!|Online is coming soon!|Onlayn tezliklə!|Онлайн скоро!|Online kommt bald!
+OTOBAN SÜRÜŞÜ|HIGHWAY DRIVE|MAGİSTRAL SÜRÜŞÜ|ПОЕЗДКА ПО ТРАССЕ|AUTOBAHNFAHRT
 🗺️ Harita|🗺️ Map|🗺️ Xəritə|🗺️ Карта|🗺️ Karte
 🎨 Boya|🎨 Paint|🎨 Rəng|🎨 Цвет|🎨 Lack
 🔧 Modifiye|🔧 Tuning|🔧 Tüninq|🔧 Тюнинг|🔧 Tuning
@@ -1350,7 +1413,7 @@ function truck3d(x,z,o){
 let job=null,jobCrash=0;
 const JOBS={taxi:['🚕 Taksi',i=>!isMoto(i)&&!isTruck(i),'Her arabayla'],tag:['🛵 Tag',i=>!isTruck(i),'Araba ve motorla'],truck:['🚚 Tırcılık',i=>isTruck(i),'Sadece tırla']};
 const awayFromStation=p=>{const r=((p-nextSt)%EVERY+EVERY)%EVERY;return r<200||r>EVERY-200?p+420:p};
-function startJob(k){job={k,stage:0,at:awayFromStation(pos+260)};jobCrash=0;$('jobs').classList.add('hide');say(k==='truck'?'Yük deposuna git':'Yolcu bekliyor, onu al',3)}
+function startJob(k){if(state==='garage'){$('start').click();if(state!=='drive')return}job={k,stage:0,at:awayFromStation(pos+260)};jobCrash=0;$('jobs').classList.add('hide');say(k==='truck'?'Yük deposuna git':'Yolcu bekliyor, onu al',3)}
 function renderJobs(){
   $('joblist').innerHTML='';
   for(const[k,[n,ok,note]]of Object.entries(JOBS)){const b=btn('joblist',`${n} — ${note}`,()=>startJob(k),job&&job.k===k,!ok(S.car));b.classList.add('big2')}
@@ -1449,7 +1512,7 @@ function honk(){try{audio=audio||new AudioContext();audio.resume();const g=audio
   for(const f of[392,494]){const o=audio.createOscillator();o.type='square';o.frequency.value=f;o.connect(g);o.start(t);o.stop(t+.46)}}catch(e){}}
 function apply(){
   const on={};axis=0;
-  for(const h of held.values()){on[h.k]=true;if(h.k==='wheel'){const b=$('swc').getBoundingClientRect();axis=Math.max(-1,Math.min(1,(h.x-b.left-b.width/2)/(b.width*.36)))}}
+  for(const h of held.values()){on[h.k]=true;if(h.k==='wheel'){const b=$('swc').getBoundingClientRect();axis=Math.max(-1,Math.min(1,rot?(h.x-b.top-b.height/2)/(b.height*.36):(h.x-b.left-b.width/2)/(b.width*.36)))}}
   for(const k of['left','right','gas','brake','nos','wu','wd','wl','wr','act'])keys[k]=!!on[k];
   document.querySelectorAll('[data-k]').forEach(e=>e.classList.toggle('on',!!on[e.dataset.k]));
 }
@@ -1457,11 +1520,11 @@ addEventListener('pointerdown',()=>ac(),{capture:true});
 function down(id,target,x){const e=target.closest&&target.closest('[data-k]');if(!e||state!=='drive'&&state!=='walk')return false;held.set(id,{k:e.dataset.k,x});if(state==='drive')action(e.dataset.k);else if(e.dataset.k==='act'){const a=walkAct();if(a&&a[1]){held.delete(id);a[1]();return true}}apply();return true}
 function move(id,x){const h=held.get(id);if(h){h.x=x;apply()}}
 function up(id){if(held.delete(id))apply()}
-addEventListener('touchstart',e=>{let used=false;for(const t of e.changedTouches)used=down(t.identifier,t.target,t.clientX)||used;if(used)e.preventDefault()},{passive:false});
-addEventListener('touchmove',e=>{for(const t of e.changedTouches){if(held.has(t.identifier))e.preventDefault();move(t.identifier,t.clientX)}},{passive:false});
+addEventListener('touchstart',e=>{let used=false;for(const t of e.changedTouches)used=down(t.identifier,t.target,rot?t.clientY:t.clientX)||used;if(used)e.preventDefault()},{passive:false});
+addEventListener('touchmove',e=>{for(const t of e.changedTouches){if(held.has(t.identifier))e.preventDefault();move(t.identifier,rot?t.clientY:t.clientX)}},{passive:false});
 for(const n of['touchend','touchcancel'])addEventListener(n,e=>{for(const t of e.changedTouches)up(t.identifier)});
-addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')down('m',e.target,e.clientX)});
-addEventListener('pointermove',e=>{if(e.pointerType!=='touch')move('m',e.clientX)});
+addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')down('m',e.target,rot?e.clientY:e.clientX)});
+addEventListener('pointermove',e=>{if(e.pointerType!=='touch')move('m',rot?e.clientY:e.clientX)});
 addEventListener('pointerup',e=>{if(e.pointerType!=='touch')up('m')});
 addEventListener('blur',()=>{held.clear();apply()});
 let arrowsMode=false;
