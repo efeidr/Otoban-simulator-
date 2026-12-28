@@ -67,7 +67,11 @@ button:disabled{opacity:.4}
 <div class="ctl hide" id="pedal"><div class="pedal" id="brakeP" data-k="brake" role="button">FREN</div><div class="pedal" id="gasP" data-k="gas" role="button">GAZ</div></div>
 <div class="side hide" id="nos" data-k="nos" role="button">🔥<small id="nosv">NOS</small></div>
 <div class="side hide" id="horn" data-k="horn" role="button">📢</div>
-<div id="tools" class="hide"><div data-k="sigL" aria-label="Sol sinyal">⬅️</div><div data-k="flash" aria-label="Selektör">🔆</div><div data-k="sigR" aria-label="Sağ sinyal">➡️</div><div data-k="wipe" aria-label="Silecek">🧹</div><div data-k="peek" aria-label="Yan koltuk">👀</div></div>
+<div id="tools" class="hide"><div data-k="sigL" aria-label="Sol sinyal">⬅️</div><div data-k="flash" aria-label="Selektör">🔆</div><div data-k="sigR" aria-label="Sağ sinyal">➡️</div><div data-k="wipe" aria-label="Silecek">🧹</div><div data-k="peek" aria-label="Yan koltuk">👀</div><div data-k="phone" aria-label="Görevler">📱</div></div>
+<div id="job" class="box hide"></div>
+<div id="walkui" class="hide"><div id="winfo" class="box"></div>
+<div id="wpad"><div data-k="wu" role="button">▲</div><div data-k="wl" role="button">◀</div><div data-k="wd" role="button">▼</div><div data-k="wr" role="button">▶</div></div>
+<div id="wact" data-k="act" role="button" class="hide"></div></div>
 <div id="limit" class="hide" aria-label="Hız sınırı">//</div>
 <div id="gears" class="hide"><div data-k="gup" role="button">▲</div><b id="gnum">1</b><div data-k="gdn" role="button">▼</div></div>
 <style>#howto,#melon{z-index:5}#melon{position:fixed;left:16px;right:16px;top:30%;max-width:420px;margin:auto;background:#141821f4;border:2px solid #ffc62e;border-radius:14px;padding:14px;text-align:center}
@@ -78,7 +82,7 @@ button:disabled{opacity:.4}
 <li>⬅️ ➡️ sinyal, 🔆 selektör (öndeki yol verir), 🎵 müzik, 🧹 silecek, 👀 yan koltuk, 📷 kamera.</li>
 <li>Sürdükçe para kazan, garajdan araba al.</li><li>Benzinlik tabelasını görünce en sağa geç. İçeride benzin, market ve oto yıkama var.</li>
 <li>Yuvarlak tabela hız sınırıdır (// sınırsız). Aşarsan polis gelir; durursan 100 ₺ ceza.</li><li>Ambulans, polis ve makam aracına yol ver: +100 ₺.</li>
-<li>⚙️ Ayar: manuel vites, yağmur, kar, gece. 🎵 ile müzik, 👤 ile hesap (kendi sitende).</li></ul><button class="big" id="howok">Tamam</button></div></div>
+<li>⚙️ Ayar: manuel vites, yağmur, kar, gece. 🎵 ile müzik, 👤 ile hesap (kendi sitende).</li><li>📱 görev al. Benzinlikte inip kendin benzin doldurabilirsin.</li></ul><button class="big" id="howok">Tamam</button></div></div>
 <button id="tow" class="big hide">🛢️ Bidonla benzin al (8 L · 40 ₺)</button>
 
 <style>
@@ -114,7 +118,8 @@ h1{font-style:italic;font-size:15px}.hbtns button,#gmoney{padding:6px 8px;white-
   <div id="scroll">
     <div data-tab="map"><div class="row" id="maps"></div><p class="note">Benzinliğe girmek için tabelayı görünce en sağa geç. Yakın geçişler para kazandırır.</p></div>
     <div data-tab="paint"><h3>Kaporta</h3><div class="row" id="paint"></div><h3>Jant</h3><div class="row" id="rims"></div><h3>Neon</h3><div class="row" id="neon"></div></div>
-    <div data-tab="set"><h3>Vites</h3><div class="row" id="gearsel"></div><h3>Hava</h3><div class="row" id="weather"></div><h3>Zaman</h3><div class="row" id="night"></div><h3>Motor sesi</h3><div class="row" id="snd"></div>
+    <div data-tab="chr"><h3>Cinsiyet</h3><div class="row" id="cg"></div><h3>Üst kıyafet</h3><div class="row" id="cshirt"></div><h3>Alt kıyafet</h3><div class="row" id="cpants"></div><h3>Saç rengi</h3><div class="row" id="chair"></div><h3>Başlık</h3><div class="row" id="chat"></div><h3>Şapka / kask rengi</h3><div class="row" id="chc"></div><p class="note">Motorda kask hep takılıdır.</p></div>
+    <div data-tab="set"><h3>🌍 Dil / Language</h3><div class="row" id="lang"></div><h3>Vites</h3><div class="row" id="gearsel"></div><h3>Hava</h3><div class="row" id="weather"></div><h3>Zaman</h3><div class="row" id="night"></div><h3>Motor sesi</h3><div class="row" id="snd"></div>
 </div>
     <div data-tab="int"><h3>İç renk (koltuk, torpido)</h3><div class="row" id="icol"></div><h3>İç dekor</h3><div class="row" id="trim"></div><h3>Ayna süsü</h3><div class="row" id="hang"></div><h3>Süs rengi</h3><div class="row" id="hcol"></div><h3>Yan koltuk</h3><div class="row" id="pass"></div><h3>Aksesuar</h3><div class="row" id="accs"></div><p class="note">İç kamerada 👀 ile yan koltuğa bakabilirsin.</p></div>
     <div data-tab="mod"><div class="row" id="mods"></div><h3>Arka cam yazısı</h3><input id="rtext" maxlength="18" placeholder="Yazını buraya yaz" aria-label="Arka cam yazısı"></div>
@@ -161,11 +166,21 @@ input[type=text],input[type=email],input[type=password],input[type=tel],input[ty
   <p class="note" id="amsg"></p>
 </div>
 <style>#station{background:#141821f2}</style>
+<div class="sheet hide" id="jobs"><h2>📱 Görevler <button class="close" aria-label="Kapat">✕</button></h2><div id="joblist"></div><p class="note">Aracını garajdan seç: motorlar ve tır araç listesinde.</p></div>
+<style>#joblist button{display:block;width:100%;margin:6px 0;padding:13px;font-weight:700;text-align:left}
+#job{position:fixed;left:8px;right:8px;top:272px;text-align:center;font-size:13px;font-weight:700;pointer-events:none;border-color:#ffc62e}
+#winfo{position:fixed;left:8px;top:8px;font-weight:700}
+#wpad{position:fixed;left:14px;bottom:14px;width:190px;display:grid;grid-template-columns:repeat(3,60px);gap:5px}
+#wpad div{height:60px;border-radius:16px;background:#000a;border:2px solid #fff6;display:flex;align-items:center;justify-content:center;font-size:22px;touch-action:none}
+#wpad div.on{background:#ffc62ecc}
+#wpad [data-k=wu]{grid-column:2}#wpad [data-k=wl]{grid-row:2;grid-column:1}#wpad [data-k=wd]{grid-row:2;grid-column:2}#wpad [data-k=wr]{grid-row:2;grid-column:3}
+#wact{position:fixed;right:14px;bottom:40px;max-width:44vw;min-height:74px;padding:12px 16px;border-radius:18px;background:#ffc62e;color:#141821;font-weight:800;display:flex;align-items:center;text-align:center;touch-action:none}
+@media(orientation:landscape) and (max-height:540px){#job{top:92px;left:170px;right:150px}}</style>
 <div class="panel hide" id="station"><div class="wrap">
   <h1>⛽ Benzinlik</h1>
   <p id="sinfo" class="note"></p>
   <div class="row" id="shop"><button data-buy="su">💧 Su 10 ₺</button><button data-buy="kahve">☕ Kahve 25 ₺</button><button data-buy="tost">🥪 Tost 40 ₺</button><button data-buy="yika">🧽 Oto yıkama 50 ₺</button></div><p class="note" id="smsg">Market ve oto yıkama. Yiyecekler NOS doldurur.</p>
-  <div class="row"><button id="f10">+10 litre</button><button id="ffull">Depoyu doldur</button><button id="sgarage">Modifiye / boya</button></div>
+  <div class="row"><button id="f10">+10 litre</button><button id="ffull">Depoyu doldur</button><button id="sgarage">Modifiye / boya</button><button id="swalk">🚶 İnip kendim doldur</button></div>
   <h3></h3><button class="big" id="leave">Yola devam et</button>
 </div></div>
 
@@ -186,7 +201,11 @@ const CARS=[
  {n:'Golf',max:220,acc:10.5,han:7,tank:40,shape:'hatch',c:'#b8cdd2'},
  {n:'Opel',max:195,acc:9,han:6,tank:45,shape:'mpv',c:'#c8ad8a'},
  {n:'Fiat',max:165,acc:8,han:6,tank:48,shape:'van',c:'#f2f2f2'},
- {n:'Tofaş',max:165,acc:7,han:5.5,tank:38,shape:'box',c:'#c4121a'}];
+ {n:'Tofaş',max:165,acc:7,han:5.5,tank:38,shape:'box',c:'#c4121a'},
+ {n:'Yamaha',max:200,acc:12,han:8.5,tank:17,shape:'moto',c:'#1f5fd0',am:1.25},
+ {n:'Honda',max:190,acc:11,han:8.5,tank:18,shape:'moto',c:'#c62828',am:1.2},
+ {n:'Kawasaki',max:210,acc:13,han:8.5,tank:17,shape:'moto',c:'#3fbf2a',am:1.3},
+ {n:'Tır',max:125,acc:5,han:4,tank:150,shape:'truck',c:'#1565c0',am:.5,top:125}];
 const MAPS={
  otoban:{n:'🛣️ Otoban',i:0,max:1,grip:1,curve:1,count:12,sp:[75,135],sun:[5.6,5,4.2],hor:[.55,.70,.86],top:[.07,.27,.72],amb:[.36,.47,.7],fog:[.3,.37,.5],dens:.35},
  offroad:{n:'⛰️ Offroad',i:1,max:.55,grip:.8,curve:2.6,count:4,sp:[30,55],sun:[5,4.1,2.9],hor:[.66,.62,.52],top:[.14,.30,.62],amb:[.30,.38,.55],fog:[.40,.34,.24],dens:1.2},
@@ -196,13 +215,14 @@ const MAPS={
  antalya:{n:'🏖️ Antalya Sahil',i:0,theme:'ant',sea:1,max:1,grip:1,curve:1.6,count:8,sp:[60,110],sun:[6.6,5.9,4.6],hor:[.55,.78,.9],top:[.03,.28,.8],amb:[.42,.55,.75],fog:[.36,.5,.62],dens:.25},
  sehir2:{n:'🌃 Şehir 2',i:3,max:.7,grip:1,curve:.35,count:13,sp:[30,70],sun:[.22,.3,.6],hor:[.085,.04,.14],top:[.004,.008,.028],amb:[.10,.11,.22],fog:[.06,.035,.11],dens:.9}};
 const map=()=>MAPS[S.map]||MAPS.otoban;
-const HP=[421,374,306,204,150,131,82], HPD={std:0,cabrio:-9,suv:16,kombi:-4};
+const HP=[421,374,306,204,150,131,82,200,189,230,480], HPD={std:0,cabrio:-9,suv:16,kombi:-4};
 const PRICE=[ // std, cabrio, suv, kombi
- [1500,1100,800,850],[1000,700,500,550],[850,600,430,480],[700,500,360,400],[400,300,220,250],[550,400,290,320],[0,0,0,0]];
+ [1500,1100,800,850],[1000,700,500,550],[850,600,430,480],[700,500,360,400],[400,300,220,250],[550,400,290,320],[0,0,0,0],
+ [600,0,0,0],[500,0,0,0],[700,0,0,0],[1200,0,0,0]];
 let admin=false;
 const PI={std:0,cabrio:1,suv:2,kombi:3};
 const bodyOf=i=>S.cars[i].body||'std', priceOf=(i,b)=>PRICE[i][PI[b]], owned=(i,b)=>admin||i===6||!!S.owned[i+':'+b];
-const hpOf=()=>HP[S.car]+HPD[bodyOf(S.car)]+lv('engine')*25, topOf=()=>Math.round(140+hpOf()*.27);
+const hpOf=()=>HP[S.car]+HPD[bodyOf(S.car)]+lv('engine')*25, topOf=()=>CARS[S.car].top?CARS[S.car].top+lv('engine')*7:Math.round(140+hpOf()*.27);
 const COLORS=['#5f6352','#e2e5e8','#14264a','#b8cdd2','#c8ad8a','#f2f2f2','#c4121a','#c9ced6','#e8e8e8','#22252b','#c62828','#1f5fd0','#1b8a4b','#f4b400','#ff6a00','#8e24aa','#ff5fa2'];
 const RIMS=['#bfc5ce','#111111','#d4a017','#e53935'];
 const NEON=['','#00e5ff','#b84dff','#39ff14','#ff2d55'];
@@ -211,7 +231,9 @@ const MODS={engine:['Motor',3,300],brake:['Fren',3,200],tank:['Büyük depo',3,2
 let S={money:200,car:6,owned:{},last:{car:6,body:'std'},cars:CARS.map(c=>({paint:c.c,rim:RIMS[0],neon:'',mods:{},fuel:c.tank}))};
 S.v=4;S.map='otoban';
 const upgrade=s=>{if(!(s.v>=3)){s.cars.forEach((c,i)=>c.paint=CARS[i].c);s.map='otoban'}if(s.v!==4){s.v=4;s.car=6;s.owned={};s.last={car:6,body:'std'};s.cars.forEach(c=>c.body='std')}return s};
-try{const s=JSON.parse(localStorage.getItem('otoban'));if(s&&s.cars.length===CARS.length)S=upgrade(s)}catch(e){}
+const fit=s=>{for(let i=s.cars.length;i<CARS.length;i++)s.cars.push({paint:CARS[i].c,rim:RIMS[0],neon:'',mods:{},fuel:CARS[i].tank,body:'std'});return s};
+const usable=s=>s&&s.cars&&s.cars.length>=7&&s.cars.length<=CARS.length;
+try{const s=JSON.parse(localStorage.getItem('otoban'));if(usable(s))S=fit(upgrade(s))}catch(e){}
 let onSaved=null;
 const save=()=>{try{localStorage.setItem('otoban',JSON.stringify(S))}catch(e){}onSaved&&onSaved()};
 const car=()=>CARS[S.car], my=()=>S.cars[S.car], lv=k=>my().mods[k]||0;
@@ -229,7 +251,11 @@ const EMB=[
  g=>{dot(g,'#00897b');g.strokeStyle='#fff';g.lineWidth=11;for(const y of[46,74,100]){g.beginPath();g.moveTo(22,y);g.bezierCurveTo(46,y-30,80,y+20,106,y-12);g.stroke()}},
  g=>{dot(g,'#7a5a12');g.fillStyle='#ffd54f';g.beginPath();g.moveTo(24,104);g.quadraticCurveTo(20,28,106,22);g.quadraticCurveTo(110,100,24,104);g.fill();g.strokeStyle='#7a5a12';g.lineWidth=6;g.beginPath();g.moveTo(30,98);g.lineTo(84,44);g.stroke()},
  g=>{g.fillStyle='#1565c0';g.fillRect(8,8,112,112);g.fillStyle='#fff';poly(g,[[62,18],[62,84],[26,84]]);poly(g,[[70,36],[100,84],[70,84]]);poly(g,[[20,94],[108,94],[90,110],[38,110]])},
- g=>{dot(g,'#fff');g.fillStyle='#d50000';poly(g,[[30,34],[48,58],[64,22],[80,58],[98,34],[94,82],[64,96],[34,82]]);g.fillRect(60,90,8,26)}];
+ g=>{dot(g,'#fff');g.fillStyle='#d50000';poly(g,[[30,34],[48,58],[64,22],[80,58],[98,34],[94,82],[64,96],[34,82]]);g.fillRect(60,90,8,26)},
+ g=>{dot(g,'#1f3f9e');g.strokeStyle='#fff';g.lineWidth=13;for(const y of[30,66]){g.beginPath();g.moveTo(28,y);g.lineTo(64,y+34);g.lineTo(100,y);g.stroke()}},
+ g=>{g.fillStyle='#c62828';g.fillRect(8,8,112,112);g.fillStyle='#fff';poly(g,[[16,40],[110,20],[92,48],[44,56]]);poly(g,[[30,66],[96,56],[80,80],[50,84]]);poly(g,[[46,94],[82,88],[68,108]])},
+ g=>{dot(g,'#111');g.fillStyle='#3fbf2a';poly(g,[[74,10],[34,72],[62,72],[50,118],[98,52],[68,52]])},
+ g=>{g.fillStyle='#0d47a1';g.fillRect(6,24,116,80);g.fillStyle='#fff';g.fillRect(18,40,58,36);poly(g,[[80,50],[100,50],[112,66],[112,76],[80,76]]);g.fillStyle='#111';for(const x of[34,64,98]){g.beginPath();g.arc(x,82,11,0,7);g.fill()}}];
 const BG=[];function badge(i){if(!BG[i]){const c=document.createElement('canvas');c.width=c.height=128;EMB[i](c.getContext('2d'));BG[i]={c,url:c.toDataURL()}}return BG[i]}
 let tab='map';
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate()};
@@ -239,11 +265,12 @@ const BODIES={std:'Standart',cabrio:'Cabrio',suv:'SUV',kombi:'Kombi'};
 const shapeOf=(i,b)=>!b||b==='std'?CARS[i].shape:b==='suv'?'cuv':b;
 function btn(parent,text,fn,on,dis){const b=document.createElement('button');b.textContent=text;if(on)b.className='on';b.disabled=!!dis;b.onclick=fn;$(parent).append(b);return b}
 function renderGarage(){
-  for(const id of['gearsel','weather','night','snd','pass','accs','icol','trim','hang','hcol','bodies','tabs','maps','cars','paint','rims','neon','mods'])$(id).innerHTML='';
+  for(const id of['lang','cg','cshirt','cpants','chair','chat','chc','gearsel','weather','night','snd','pass','accs','icol','trim','hang','hcol','bodies','tabs','maps','cars','paint','rims','neon','mods'])$(id).innerHTML='';
+  if(isMoto()||isTruck()){my().body='std';if(tab==='int')tab='paint'}
   if(admin)S.money=999999999;$('gmoney').textContent=admin?'👑 ∞ ₺':'🪙 '+Math.floor(S.money)+' ₺';
-  for(const[k,n]of Object.entries({map:'🗺️ Harita',paint:'🎨 Boya',mod:'🔧 Modifiye',int:'🪑 İç',set:'⚙️ Ayar'}))btn('tabs',n,()=>{tab=k;renderGarage()},tab===k);
+  for(const[k,n]of Object.entries({map:'🗺️ Harita',paint:'🎨 Boya',mod:'🔧 Modifiye',int:'🪑 İç',chr:'👤 Karakter',set:'⚙️ Ayar'}))if(k!=='int'||!(isMoto()||isTruck()))btn('tabs',n,()=>{tab=k;renderGarage()},tab===k);
   document.querySelectorAll('[data-tab]').forEach(e=>e.classList.toggle('hide',e.dataset.tab!==tab));
-  for(const[k,n]of Object.entries(BODIES))btn('bodies',owned(S.car,k)?n:`${n} 🔒${priceOf(S.car,k)}₺`,()=>{my().body=k;upd()},bodyOf(S.car)===k);
+  for(const[k,n]of Object.entries(BODIES))if(k==='std'||!(isMoto()||isTruck()))btn('bodies',owned(S.car,k)?n:`${n} 🔒${priceOf(S.car,k)}₺`,()=>{my().body=k;upd()},bodyOf(S.car)===k);
   const has=owned(S.car,bodyOf(S.car)),cost=priceOf(S.car,bodyOf(S.car));
   $('start').textContent=has?(back==='station'?'Benzinliğe dön':started?'Yola devam et':'BAŞLA ▶'):`SATIN AL · ${cost} ₺`;$('start').disabled=!has&&S.money<cost;
   if(has)S.last={car:S.car,body:bodyOf(S.car)};
@@ -267,6 +294,11 @@ function renderGarage(){
   btn('accs','💻 Laptop',()=>{m.laptop=!m.laptop;upd()},m.laptop);btn('accs','🔫 Su tabancası',()=>{m.toy=!m.toy;upd()},m.toy);
   $('rtext').value=o.text||'';$('rtext').disabled=!owned(S.car,bodyOf(S.car));
   const g=S.gift||{n:0,last:''};$('gift').textContent=g.last===today()?'🎁✓':`🎁${g.n%7+1}`;$('gift').disabled=g.last===today()}
+  {const c=chr(),set=(id,key,val,text,col)=>{const b=btn(id,text,()=>{c[key]=val;upd()},c[key]===val);if(col){b.classList.add('sw');b.style.background=col;b.setAttribute('aria-label',col)}};
+  set('cg','g','erkek','👦 Erkek');set('cg','g','kiz','👧 Kız');
+  for(const[id,key]of[['cshirt','shirt'],['cpants','pants'],['chair','hair'],['chc','hc']])CHR[key].forEach(v_=>set(id,key,v_,'',v_));
+  set('chat','hat','','Yok');set('chat','hat','sapka','🧢 Şapka');set('chat','hat','kask','⛑️ Kask')}
+  for(const[k,n]of Object.entries(LANGS))btn('lang',n,()=>{S.lang=k;setLang(k);upd()},lang===k);
   for(const[k,[n,max,price]]of Object.entries(MODS)){
     const l=lv(k),cost=price*(l+1),full=l>=max;
     btn('mods',`${n} ${max>1?l+'/'+max:''} ${full?'✓':cost+' ₺'}`,()=>{S.money-=cost;my().mods[k]=l+1;upd()},full,full||S.money<cost||!owned(S.car,bodyOf(S.car)));
@@ -297,7 +329,7 @@ function newTraffic(){npcs=[];for(let i=0;i<map().count;i++)npcs.push(spawn(pos+
 
 function update(dt){
   const c=car(),m=my();
-  const mp=map(), max=topOf()*mp.max/3.6, acc=(4+hpOf()/50)*(.5+mp.max*.5);
+  const mp=map(), max=topOf()*mp.max/3.6, acc=(4+hpOf()/50)*(.5+mp.max*.5)*(c.am||1);
   const dist=nextSt-pos, zone=dist<120&&dist>-10, lane=zone&&x>5.4;
   const empty=m.fuel<=0;
   const braking=keys.brake;
@@ -321,7 +353,7 @@ function update(dt){
   }
   pos+=v*dt;
   if(!empty&&v>0){
-    m.fuel=Math.max(0,m.fuel-v*dt*.0065*(.6+v/55));
+    m.fuel=Math.max(0,m.fuel-v*dt*.0065*(.6+v/55)*(isMoto()?.4:isTruck()?1.8:1));
     S.money+=v*dt*.25;
     if(Math.floor(pos/250)!==Math.floor((pos-v*dt)/250)&&msgT<=0)say('🪙 +60 ₺',1.2);
     if(m.fuel===0)say('Benzin bitti!',4);
@@ -345,7 +377,7 @@ function update(dt){
     if(n.t<0){if(n.blink){n.l=n.to;n.blink=0}n.t=5+Math.random()*10}
     n.x+=(LANES[n.l]-n.x)*Math.min(1,dt*1.5);
     const r2=n.z-pos,dx=Math.abs(n.x-x),len=n.truck?9:n.kind==='bus'?8:4.5;
-    if(r2<len&&r2>-3&&dx<1.9&&hit<=0&&v>n.v){
+    if(r2<len&&r2>(isTruck()?-7:-3)&&dx<(isMoto()?1.4:1.9)&&hit<=0&&v>n.v){jobCrash++;
       v=n.v*.5;hit=1.5;say('Çarptın! Dikkat et');x+=x<n.x?-.8:.8}
     if(!n.near&&r2<0){n.near=true;if(dx>=1.9&&dx<4&&v>28){S.money+=15;say('Yakın geçiş +15 ₺',1)}}
     if(r2<-60||r2>450)npcs[i]=spawn(pos+(v<20&&r2>450?-50:260+Math.random()*150));
@@ -505,7 +537,7 @@ const noiseTex=(()=>{const N=256;const rnd=(x,y,p)=>{const s=Math.sin((x%p)*127.
 const CT={};
 const badgeTex=i=>CT['b'+i]||(CT['b'+i]=tex(badge(i).c));
 function textTex(key,w,h,draw){if(!CT[key]){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);CT[key]=tex(c)}return CT[key]}
-const label=(text,bg,fg,w=256,h=64)=>textTex(text+bg,w,h,g=>{g.fillStyle=bg;g.fillRect(0,0,w,h);g.fillStyle=fg;g.font=`bold ${h*.55}px system-ui`;g.textAlign='center';g.textBaseline='middle';g.fillText(text,w/2,h/2+2,w-12)});
+const label=(raw,bg,fg,w=256,h=64)=>{const text=tr(raw);return textTex(text+bg,w,h,g=>{g.fillStyle=bg;g.fillRect(0,0,w,h);g.fillStyle=fg;g.font=`bold ${h*.55}px system-ui`;g.textAlign='center';g.textBaseline='middle';g.fillText(text,w/2,h/2+2,w-12)})};
 const gc=document.createElement('canvas');gc.width=512;gc.height=192;const gg=gc.getContext('2d');let gaugeTex=null;
 function drawGauges(){
   gg.fillStyle='#05070b';gg.fillRect(0,0,512,192);
@@ -672,9 +704,11 @@ function draw(g,m,col,o={}){
 }
 const block=(x,y,z,w,h,d,col,o)=>draw(cube,M(T(x,y,z),Sc(w,h,d)),col,o);
 function car3d(x,z,o,cockpit){
+  if(o.shape==='moto'){if(!cockpit)moto3d(x,z,o);return}
+  if(o.shape==='truck'&&!cockpit){truck3d(x,z,o);return}
   const b=body(o.shape),sh=o.shape,up=sh==='suv'?.13:sh==='cuv'?.1:0,base=M(T(x,(o.low?-.07:0)+up+(o.y||0),z),Ry(-(o.yaw||0))),roll=M(base,T(0,.6,0),Rz(o.roll||0),T(0,-.6,0));
   const paint={r:.38,m:.55,coat:1,stripe:o.stripe?1:0,dirt:o.dirt||0},col=lin(o.paint);
-  if(cockpit){draw(b.hood,roll,col,paint);return}
+  if(cockpit){if(b.hood)draw(b.hood,roll,col,paint);return}
   draw(b.body,roll,col,paint);
   draw(b.glass,roll,o.tint?[.002,.002,.003]:[.012,.02,.032],{r:.08,m:.2,coat:1});
   if(b.roof)draw(b.roof,roll,col,paint);
@@ -769,7 +803,7 @@ function cockpit3d(px){
 }
 let trav=0,spin=0,wheelAng=0,swing=0,swingV=0;
 function scene(mode){ // 'sh' gölge, 'ref' yansıma, 'main', 'mir' ayna
-  const garage=state==='garage',px=garage?0:x,cock=inside&&!garage&&mode==='main';
+  const garage=state==='garage',px=garage?0:x,cock=inside&&!garage&&state!=='walk'&&mode==='main';
   if(mode!=='sh'&&mode!=='ref'){P.f('uPlayer',px,cock?0:1,0,0);draw(ground,I(),[1,1,1],{kind:1})}
   const trav_=pos+trav, W_=map().i, hs=n=>{const q=Math.sin(n*91.7)*43758.5;return q-Math.floor(q)};
   const nearSt=d=>!garage&&Math.abs(d-(nextSt-pos))<70;
@@ -817,10 +851,12 @@ function scene(mode){ // 'sh' gölge, 'ref' yansıma, 'main', 'mir' ayna
       block(11.4,1.5,-d,.15,3,.15,[.2,.2,.2],{m:.8});draw(quadM,M(T(10.6,3.5,-d),Sc(3.4,1.1,1)),[1,1,1],{kind:2,map:label(t,'#0d47a1','#fff',200,64),em:[1.5,1.5,1.5]})}}
     for(const n of npcs){const d=n.z-pos;if(n.kind){if(d<260&&d>-30)bigNpc(n,-d);continue}if(d<260&&d>-30)car3d(n.x,-d,{...n.look,y:bump(n.z),blink:n.blink&&performance.now()%600<300?n.blink:0,brake:n.v<n.base-4,spin,yaw:n.blink?n.blink*.04:0,rim:'#bfc5ce'})}
   }
-  const look_={...lookOf(S.car),blink:sig&&performance.now()%760<380?sig:0,dirt:my().dirt||0,text:opt().text,pass:my().pass,y:garage?0:bump(pos),brake:keys.brake&&!garage,spin,yaw:garage?0:steer*.09,roll:steer*.028*Math.min(1,v/25),turn:garage?0:steer*.4};
+  const look_={...lookOf(S.car),blink:sig&&performance.now()%760<380?sig:0,dirt:my().dirt||0,text:opt().text,pass:my().pass,y:garage?0:bump(pos),brake:keys.brake&&!garage,rider:!garage&&state!=='walk',back:job&&job.k==='tag'&&job.stage===1,spin,yaw:garage?0:steer*.09,roll:steer*.028*Math.min(1,v/25),turn:garage?0:steer*.4};
   if(mode==='mir')return;
+  if(garage&&tab==='chr'){hero(0,0,3.1416+Math.sin(performance.now()/1500)*.6,0);return}
   car3d(px,0,look_,cock);
-  if(cock)cockpit3d(px);
+  if(cock){if(isMoto())motoCockpit(px);else cockpit3d(px)}
+  if(state==='walk')walkScene();jobScene();
 }
 const bind=(u,t)=>{gl.activeTexture(gl.TEXTURE0+u);gl.bindTexture(gl.TEXTURE_2D,t)};
 const into=t=>{gl.bindFramebuffer(gl.FRAMEBUFFER,t?t.f:null);gl.viewport(0,0,t?t.w:RW,t?t.h:RH)};
@@ -834,9 +870,12 @@ function render(dt){
   const cur=garage?0:curve;
   {const goal=-steer*.45-curve*260+Math.sin(performance.now()/230)*.05*Math.min(1,v/20),h=Math.min(.04,dt);swingV+=((goal-swing)*40-swingV*3)*h;swing+=swingV*h}
   let eye,at,fov;
-  if(garage){const a=performance.now()/5000;const R=land?11:Math.max(8,5.2*H/W+2);eye=[Math.sin(a)*R,R*.27,Math.cos(a)*R];at=[0,.7,0];fov=land?.75:.85}
+  if(garage&&tab==='chr'){eye=[0,1.9,land?5.5:8.5];at=[0,.95,0];fov=.75}
+  else if(garage){const a=performance.now()/5000;const R=(land?11:Math.max(8,5.2*H/W+2))*(isTruck()?1.8:1);eye=[Math.sin(a)*R,R*.27,Math.cos(a)*R];at=[0,.7,0];fov=land?.75:.85}
+  else if(state==='walk'&&walk){eye=[walk.x-2.6,5,walk.z+(land?5.5:8)];at=[walk.x+.3,.8,walk.z-1.2];fov=land?.9:1.05}
+  else if(inside&&isMoto()){eye=[x,1.52+bump(pos)*.7,.2];at=[x+steer*.3,.95,-3];fov=land?1.05:1.3}
   else if(inside){eye=peek?[x-.55,1.4,.85]:[x-.38,1.27+bump(pos)*.7,.3];at=peek?[x+.35,.92,-.15]:[x-.38+steer*.14,.91,-2.3];fov=land?1.05:1.3}
-  else{eye=[x*.85,2.9+bump(pos-6)*.5,6.8];at=[x*.92,.85,-4];fov=land?.95:1.15}
+  else{eye=isTruck()?[x*.85,6,13]:isMoto()?[x*.9,2.5+bump(pos-6)*.5,5.2]:[x*.85,2.9+bump(pos-6)*.5,6.8];at=[x*.92,.85,-4];fov=land?.95:1.15}
   const as=RW/RH,proj=persp(fov,as,.1,600);
   if(garage){if(land)proj[8]=-.5;else proj[9]=-.56}
   const VP=mul(proj,look(eye,at)),light=mul(ortho(-24,24,-30,30,1,120),look([-.55*55+2,.42*55,-.35*55-18],[2,0,-18]));
@@ -853,7 +892,7 @@ function render(dt){
   const pass=(t,vp,cam,mir,mode)=>{into(t);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);SP.m('uVP',vp);SP.m('uMir',mir);SP.f('uCam',...cam);SP.f('uRes',t.w,t.h);SP.f('uClip',mode==='ref'?1:0);bind(3,null);if(mode==='main')bind(3,RT[2].c);scene(mode)};
   // düzlemsel yansıma
   if(hq)pass(RT[2],VP,[eye[0],-eye[1],eye[2]],Sc(1,-1,1),'ref');
-  if(inside&&!garage)for(const sd of[-1,1])if(frame%4===(sd<0?1:3)){const e=[px+sd*1.15,1.1,-.5];pass(RT[sd<0?7:8],mul(persp(.62,1.5,.15,300),look(e,[px+sd*3.6,.6,12])),e,I(),'mir')}
+  if(inside&&!garage&&!isMoto())for(const sd of[-1,1])if(frame%4===(sd<0?1:3)){const e=[px+sd*1.15,1.1,-.5];pass(RT[sd<0?7:8],mul(persp(.62,1.5,.15,300),look(e,[px+sd*3.6,.6,12])),e,I(),'mir')}
   if(inside&&!garage&&frame%2===0){const e=[px,1.45,.9];const mv=mul(persp(.36,4,.1,300),look(e,[px,1.2,10]));pass(RT[6],mv,e,I(),'mir')}
   pass(RT[0],VP,eye,I(),'main');
   // birleştirme: AO + hareket bulanıklığı + hacimsel sis
@@ -864,7 +903,7 @@ function render(dt){
   // bloom
   BP.use();BP.i('uC',0);let src=RT[1];
   [RT[3],RT[4],RT[5]].forEach((t,k)=>{into(t);bind(0,src.c);BP.f('uStep',1.3/t.w,1.3/t.h);BP.f('uTh',k?0:HDR?1.5:.85);gl.drawArrays(gl.TRIANGLES,0,3);src=t});
-  into(null);FP.use();bind(0,RT[1].c);bind(1,RT[3].c);bind(2,RT[4].c);bind(3,RT[5].c);FP.i('uC',0);FP.i('uB1',1);FP.i('uB2',2);FP.i('uB3',3);{const w=opt().weather,c_=inside&&!garage;FP.f('uRain',w==='yagmur'&&!(c_&&wipe)?1:0);FP.f('uSnowF',w==='kar'?1:0);FP.f('uT',performance.now()/1000%100);FP.f('uCab',c_?1:0)}gl.drawArrays(gl.TRIANGLES,0,3);
+  into(null);FP.use();bind(0,RT[1].c);bind(1,RT[3].c);bind(2,RT[4].c);bind(3,RT[5].c);FP.i('uC',0);FP.i('uB1',1);FP.i('uB2',2);FP.i('uB3',3);{const w=opt().weather,c_=inside&&!garage&&state!=='walk'&&!isMoto();FP.f('uRain',w==='yagmur'&&!(c_&&wipe)?1:0);FP.f('uSnowF',w==='kar'?1:0);FP.f('uT',performance.now()/1000%100);FP.f('uCab',c_?1:0)}gl.drawArrays(gl.TRIANGLES,0,3);
   for(let u=0;u<4;u++)bind(u,null);
 }
 function trav_(){return pos+trav}
@@ -883,7 +922,7 @@ function engine(){
   if(!audio)return;
   if(!eng){const o=audio.createOscillator(),o2=audio.createOscillator(),f=audio.createBiquadFilter(),g=audio.createGain();o.type='sawtooth';o2.type='square';f.type='lowpass';g.gain.value=0;o.connect(f);o2.connect(f);f.connect(g);g.connect(audio.destination);o.start();o2.start();eng={o,o2,f,g}}
   const on=state==='drive'&&opt().sound&&my().fuel>0&&!document.hidden, rank=Math.min(1,(HP[S.car]-80)/340), top=topOf()/3.6*map().max,
-    lo=gear>1?GEARS[gear-2]*top:0, hi=GEARS[gear-1]*top, rpm=Math.max(0,Math.min(1.1,(v-lo*.7)/(hi-lo*.7))), f=42+rank*14+rpm*(70+rank*60), t=audio.currentTime;
+    lo=gear>1?GEARS[gear-2]*top:0, hi=GEARS[gear-1]*top, rpm=Math.max(0,Math.min(1.1,(v-lo*.7)/(hi-lo*.7))), f=(42+rank*14+rpm*(70+rank*60))*(isMoto()?1.7:isTruck()?.65:1), t=audio.currentTime;
   eng.o.frequency.setTargetAtTime(f,t,.05);eng.o2.frequency.setTargetAtTime(f*.5,t,.05);eng.f.frequency.setTargetAtTime(220+rank*500+(keys.gas?500:0)+rpm*400,t,.08);
   eng.g.gain.setTargetAtTime(on?(.018+rank*.05)*(keys.gas?1:.6):0,t,.1);
 }
@@ -898,6 +937,7 @@ const GEARS=[.2,.38,.58,.79,1];
 function action(k){
   ac();
   if(k==='horn')honk();
+  if(k==='phone'){renderJobs();openSheet('jobs')}
   if(k==='sigL'||k==='sigR'){const d=k==='sigL'?-1:1;sig=sig===d?0:d}
   if(k==='flash'){flashT=.9;let n_=0;for(const n of npcs){const d=n.z-pos;if(d>0&&d<70&&Math.abs(n.x-x)<2&&!n.blink){const to=n.l===1?(Math.random()<.5?0:2):1;n.to=to;n.blink=to>n.l?1:-1;n.t=1;n_++}}if(n_)say('Öndeki araç yol veriyor',1.2)}
   if(k==='wipe'){wipe=!wipe;say(wipe?'Silecekler açık':'Silecekler kapalı',1)}
@@ -1005,17 +1045,379 @@ function cockpitExtras(px,x_){
 }
 
 window.claude?.use?.('user').then(async u=>{if(u&&await u.isOwner()){admin=true;S.money=999999999;if(state==='garage')renderGarage()}}).catch(()=>{});
+/* ====== diller: TR (asıl), EN, AZ, RU, DE ====== */
+const LANGS={tr:'Türkçe',en:'English',az:'Azərbaycanca',ru:'Русский',de:'Deutsch'};
+const DICT=`OTOBAN SÜRÜŞÜ|HIGHWAY DRIVE|MAGİSTRAL SÜRÜŞÜ|ПОЕЗДКА ПО ТРАССЕ|AUTOBAHNFAHRT
+🗺️ Harita|🗺️ Map|🗺️ Xəritə|🗺️ Карта|🗺️ Karte
+🎨 Boya|🎨 Paint|🎨 Rəng|🎨 Цвет|🎨 Lack
+🔧 Modifiye|🔧 Tuning|🔧 Tüninq|🔧 Тюнинг|🔧 Tuning
+🪑 İç|🪑 Interior|🪑 Salon|🪑 Салон|🪑 Innen
+⚙️ Ayar|⚙️ Settings|⚙️ Ayarlar|⚙️ Настройки|⚙️ Optionen
+👤 Karakter|👤 Character|👤 Personaj|👤 Персонаж|👤 Figur
+Standart|Standard|Standart|Стандарт|Standard
+Cabrio|Convertible|Kabrio|Кабриолет|Cabrio
+Kombi|Wagon|Universal|Универсал|Kombi
+Tır|Truck|TIR|Фура|LKW
+BAŞLA ▶|START ▶|BAŞLA ▶|СТАРТ ▶|START ▶
+Yola devam et|Continue driving|Yola davam et|Продолжить путь|Weiterfahren
+Benzinliğe dön|Back to station|Yanacaqdoldurmaya qayıt|Назад на заправку|Zur Tankstelle
+SATIN AL|BUY|AL|КУПИТЬ|KAUFEN
+Son hız {} km/sa|Top speed {} km/h|Maksimum sürət {} km/saat|Макс. скорость {} км/ч|Höchsttempo {} km/h
+Depo {} L|Tank {} L|Bak {} L|Бак {} л|Tank {} L
+Benzin {} L|Fuel {} L|Benzin {} L|Топливо {} л|Benzin {} L
+km/sa|km/h|km/saat|км/ч|km/h
+Benzinlik: {} m|Gas station: {} m|Yanacaqdoldurma: {} m|Заправка: {} м|Tankstelle: {} m
+Benzinliğe girmek için tabelayı görünce en sağa geç. Yakın geçişler para kazandırır.|Move to the far right at the sign to enter the gas station. Close passes earn money.|Yanacaqdoldurmaya girmək üçün lövhəni görəndə ən sağa keç. Yaxın keçidlər pul qazandırır.|Чтобы заехать на заправку, перестройся вправо у знака. Опасные обгоны приносят деньги.|Am Schild ganz rechts fahren, um zu tanken. Knappe Überholmanöver bringen Geld.
+Kaporta|Body|Kuzov|Кузов|Karosserie
+Jant|Rims|Disk|Диски|Felgen
+Neon|Neon|Neon|Неон|Neon
+Özel renk|Custom color|Xüsusi rəng|Свой цвет|Eigene Farbe
+Vites|Gearbox|Sürətlər qutusu|Коробка передач|Getriebe
+Otomatik|Automatic|Avtomat|Автомат|Automatik
+Manuel|Manual|Mexaniki|Механика|Schaltung
+Hava|Weather|Hava|Погода|Wetter
+☀️ Açık|☀️ Clear|☀️ Açıq|☀️ Ясно|☀️ Klar
+🌧️ Yağmur|🌧️ Rain|🌧️ Yağış|🌧️ Дождь|🌧️ Regen
+❄️ Kar|❄️ Snow|❄️ Qar|❄️ Снег|❄️ Schnee
+Zaman|Time|Vaxt|Время|Zeit
+Gündüz|Day|Gündüz|День|Tag
+🌙 Gece|🌙 Night|🌙 Gecə|🌙 Ночь|🌙 Nacht
+Motor sesi|Engine sound|Mühərrik səsi|Звук мотора|Motorsound
+Açık|On|Açıq|Вкл|An
+Kapalı|Off|Bağlı|Выкл|Aus
+İç renk (koltuk, torpido)|Interior color (seats, dash)|Salon rəngi (oturacaq, torpedo)|Цвет салона|Innenfarbe (Sitze, Armatur)
+İç dekor|Interior trim|Salon dekoru|Отделка салона|Zierleisten
+Ayna süsü|Mirror charm|Güzgü bəzəyi|Подвеска на зеркало|Spiegelanhänger
+Süs rengi|Charm color|Bəzək rəngi|Цвет подвески|Anhängerfarbe
+Yan koltuk|Passenger seat|Yan oturacaq|Пассажирское сиденье|Beifahrersitz
+Aksesuar|Accessories|Aksesuar|Аксессуары|Zubehör
+İç kamerada 👀 ile yan koltuğa bakabilirsin.|In cockpit view, tap 👀 to look at the passenger seat.|Daxili kamerada 👀 ilə yan oturacağa baxa bilərsən.|В салоне нажми 👀, чтобы посмотреть на пассажира.|Im Innenraum mit 👀 zum Beifahrer schauen.
+Sade|Plain|Sadə|Обычный|Schlicht
+Ahşap|Wood|Taxta|Дерево|Holz
+Karbon|Carbon|Karbon|Карбон|Carbon
+Krom|Chrome|Xrom|Хром|Chrom
+Işıklı|Lit|İşıqlı|С подсветкой|Beleuchtet
+Yok|None|Yoxdur|Нет|Keine
+📿 Tesbih|📿 Prayer beads|📿 Təsbeh|📿 Чётки|📿 Gebetskette
+🌲 Ağaç kokusu|🌲 Tree freshener|🌲 Ağac ətri|🌲 Ёлочка|🌲 Duftbaum
+🎲 Zar|🎲 Dice|🎲 Zər|🎲 Кубики|🎲 Würfel
+🧿 Nazar|🧿 Evil eye|🧿 Nəzərlik|🧿 Оберег|🧿 Nazar-Auge
+Boş|Empty|Boş|Пусто|Leer
+👨 Dayı|👨 Uncle|👨 Dayı|👨 Дядя|👨 Onkel
+👱‍♀️ Diva|👱‍♀️ Diva|👱‍♀️ Diva|👱‍♀️ Дива|👱‍♀️ Diva
+💻 Laptop|💻 Laptop|💻 Noutbuk|💻 Ноутбук|💻 Laptop
+🔫 Su tabancası|🔫 Water gun|🔫 Su tapançası|🔫 Водяной пистолет|🔫 Wasserpistole
+Motor|Engine|Mühərrik|Двигатель|Motor
+Fren|Brakes|Əyləc|Тормоза|Bremsen
+FREN|BRAKE|ƏYLƏC|ТОРМОЗ|BREMSE
+GAZ|GAS|QAZ|ГАЗ|GAS
+Büyük depo|Big tank|Böyük bak|Большой бак|Großer Tank
+Yol tutuş|Handling|Yol tutumu|Управляемость|Straßenlage
+Spoiler|Spoiler|Spoyler|Спойлер|Spoiler
+Yarış şeridi|Racing stripe|Yarış zolağı|Гоночная полоса|Rennstreifen
+Basık süspansiyon|Lowered suspension|Alçaldılmış asqı|Заниженная подвеска|Tieferlegung
+Cam filmi|Window tint|Şüşə plyonkası|Тонировка|Scheibentönung
+Arka cam yazısı|Rear window text|Arxa şüşə yazısı|Надпись на стекле|Heckscheibentext
+Yazını buraya yaz|Type your text here|Yazını bura yaz|Напиши здесь|Text hier eingeben
+🛣️ Otoban|🛣️ Highway|🛣️ Magistral|🛣️ Трасса|🛣️ Autobahn
+⛰️ Offroad|⛰️ Offroad|⛰️ Yolsuzluq|⛰️ Бездорожье|⛰️ Gelände
+🏙️ Şehir|🏙️ City|🏙️ Şəhər|🏙️ Город|🏙️ Stadt
+🏙️ Şehir 2|🏙️ City 2|🏙️ Şəhər 2|🏙️ Город 2|🏙️ Stadt 2
+🌃 Şehir 2|🌃 City 2|🌃 Şəhər 2|🌃 Город 2|🌃 Stadt 2
+🌉 İstanbul Otoban|🌉 Istanbul Highway|🌉 İstanbul magistralı|🌉 Трасса Стамбула|🌉 Istanbul-Autobahn
+🌴 İzmir Otoban|🌴 Izmir Highway|🌴 İzmir magistralı|🌴 Трасса Измира|🌴 Izmir-Autobahn
+🏖️ Antalya Sahil|🏖️ Antalya Coast|🏖️ Antalya sahili|🏖️ Побережье Антальи|🏖️ Antalya-Küste
+🛢️ Bidonla benzin al (8 L · 40 ₺)|🛢️ Buy a jerry can (8 L · 40 ₺)|🛢️ Kanistrdə benzin al (8 L · 40 ₺)|🛢️ Канистра бензина (8 л · 40 ₺)|🛢️ Kanister kaufen (8 L · 40 ₺)
+⛽ Benzinlik|⛽ Gas station|⛽ Yanacaqdoldurma|⛽ Заправка|⛽ Tankstelle
+⛽ BENZİNLİK|⛽ FUEL|⛽ BENZİN|⛽ АЗС|⛽ TANKEN
+OTOBÜS|BUS|AVTOBUS|АВТОБУС|BUS
+DOLMUŞ|MINIBUS|MARŞRUT|МАРШРУТКА|MINIBUS
+💧 Su 10 ₺|💧 Water 10 ₺|💧 Su 10 ₺|💧 Вода 10 ₺|💧 Wasser 10 ₺
+☕ Kahve 25 ₺|☕ Coffee 25 ₺|☕ Qəhvə 25 ₺|☕ Кофе 25 ₺|☕ Kaffee 25 ₺
+🥪 Tost 40 ₺|🥪 Toast 40 ₺|🥪 Tost 40 ₺|🥪 Тост 40 ₺|🥪 Toast 40 ₺
+🧽 Oto yıkama 50 ₺|🧽 Car wash 50 ₺|🧽 Maşın yuma 50 ₺|🧽 Мойка 50 ₺|🧽 Autowäsche 50 ₺
+Market ve oto yıkama. Yiyecekler NOS doldurur.|Shop and car wash. Food refills NOS.|Market və maşın yuma. Yeməklər NOS doldurur.|Магазин и мойка. Еда заряжает NOS.|Shop und Waschanlage. Essen füllt NOS.
++10 litre|+10 litres|+10 litr|+10 литров|+10 Liter
+Depoyu doldur|Fill the tank|Bakı doldur|Полный бак|Volltanken
+Modifiye / boya|Tuning / paint|Tüninq / rəng|Тюнинг / цвет|Tuning / Lack
+🚶 İnip kendim doldur|🚶 Get out and refuel|🚶 Düşüb özüm doldurum|🚶 Выйти и заправить|🚶 Aussteigen und tanken
+Depo: {} L|Tank: {} L|Bak: {} L|Бак: {} л|Tank: {} L
+Paran: {} ₺|Money: {} ₺|Pulun: {} ₺|Деньги: {} ₺|Geld: {} ₺
+Litre 5 ₺|5 ₺ per litre|Litri 5 ₺|5 ₺ за литр|5 ₺ pro Liter
+Pompacı 10 litre veresiye verdi.|The attendant gave you 10 litres on credit.|Pompaçı 10 litri nisyə verdi.|Заправщик дал 10 литров в долг.|Der Tankwart gab dir 10 Liter auf Kredit.
+Paran yetmiyor|Not enough money|Pulun çatmır|Не хватает денег|Nicht genug Geld
+Su içtin, NOS +25%|You drank water, NOS +25%|Su içdin, NOS +25%|Вода выпита, NOS +25%|Wasser getrunken, NOS +25%
+Kahve içtin, NOS +60%|You had coffee, NOS +60%|Qəhvə içdin, NOS +60%|Кофе выпит, NOS +60%|Kaffee getrunken, NOS +60%
+Tost yedin, NOS doldu|You ate toast, NOS full|Tost yedin, NOS doldu|Тост съеден, NOS полный|Toast gegessen, NOS voll
+Araban pırıl pırıl|Your car is sparkling|Maşının tərtəmizdir|Машина блестит|Dein Auto glänzt
+Pompaya yürü ve hortumu al|Walk to the pump and take the nozzle|Nasosa get və şlanqı götür|Подойди к колонке и возьми пистолет|Geh zur Säule und nimm den Zapfhahn
+Arabanın sağ arkasına git|Go to the car's right rear|Maşının sağ arxasına get|Подойди справа сзади|Geh rechts hinten ans Auto
+⛽ Hortumu al|⛽ Take nozzle|⛽ Şlanqı götür|⛽ Взять пистолет|⛽ Zapfhahn nehmen
+⛽ Doldur (basılı tut)|⛽ Fill (hold)|⛽ Doldur (basıb saxla)|⛽ Заправить (держи)|⛽ Tanken (halten)
+Hortumu bırak|Put nozzle back|Şlanqı qoy|Повесить пистолет|Zapfhahn zurück
+🛒 Markete gir|🛒 Enter shop|🛒 Markete gir|🛒 В магазин|🛒 In den Shop
+🚗 Arabaya bin|🚗 Get in|🚗 Maşına min|🚗 Сесть в машину|🚗 Einsteigen
+Önce hortumu pompaya bırak|Put the nozzle back first|Əvvəl şlanqı yerinə qoy|Сначала повесь пистолет|Erst den Zapfhahn zurückhängen
+Depo doldu ✅|Tank full ✅|Bak doldu ✅|Бак полный ✅|Tank voll ✅
+Cinsiyet|Gender|Cins|Пол|Geschlecht
+👦 Erkek|👦 Boy|👦 Oğlan|👦 Парень|👦 Junge
+👧 Kız|👧 Girl|👧 Qız|👧 Девушка|👧 Mädchen
+Üst kıyafet|Top|Üst geyim|Верх|Oberteil
+Alt kıyafet|Bottom|Alt geyim|Низ|Hose
+Saç rengi|Hair color|Saç rəngi|Цвет волос|Haarfarbe
+Başlık|Headwear|Baş geyimi|Головной убор|Kopfbedeckung
+🧢 Şapka|🧢 Cap|🧢 Kepka|🧢 Кепка|🧢 Kappe
+⛑️ Kask|⛑️ Helmet|⛑️ Dəbilqə|⛑️ Шлем|⛑️ Helm
+Şapka / kask rengi|Cap / helmet color|Kepka / dəbilqə rəngi|Цвет кепки / шлема|Kappen- / Helmfarbe
+Motorda kask hep takılıdır.|On a motorcycle the helmet is always on.|Motosikletdə dəbilqə həmişə taxılır.|На мотоцикле шлем всегда надет.|Auf dem Motorrad trägt man immer Helm.
+📱 Görevler|📱 Jobs|📱 Tapşırıqlar|📱 Задания|📱 Aufträge
+🚕 Taksi|🚕 Taxi|🚕 Taksi|🚕 Такси|🚕 Taxi
+🚚 Tırcılık|🚚 Trucking|🚚 TIR işi|🚚 Грузоперевозки|🚚 Transport
+Her arabayla|Any car|İstənilən maşınla|Любая машина|Jedes Auto
+Araba ve motorla|Car or motorcycle|Maşın və motosikletlə|Машина или мотоцикл|Auto oder Motorrad
+Sadece tırla|Truck only|Yalnız TIR ilə|Только фура|Nur LKW
+✕ Görevi iptal et|✕ Cancel job|✕ Tapşırığı ləğv et|✕ Отменить задание|✕ Auftrag abbrechen
+Aracını garajdan seç: motorlar ve tır araç listesinde.|Pick your vehicle in the garage: motorcycles and truck are in the list.|Nəqliyyatı qarajdan seç: motosikletlər və TIR siyahıdadır.|Выбери транспорт в гараже: мотоциклы и фура в списке.|Fahrzeug in der Garage wählen: Motorräder und LKW stehen in der Liste.
+Yük deposuna git|Go to the cargo depot|Yük anbarına get|Езжай на склад|Fahr zum Lager
+Yolcu bekliyor, onu al|A passenger is waiting|Sərnişin gözləyir, onu götür|Пассажир ждёт|Ein Fahrgast wartet
+Geçtin! Noktayı ileri aldım|You passed it! Point moved ahead|Keçdin! Nöqtəni irəli apardım|Проехал! Точка перенесена|Vorbeigefahren! Punkt verschoben
+Yük yüklendi, teslim et|Cargo loaded, deliver it|Yük yükləndi, çatdır|Груз загружен, доставь|Geladen, jetzt liefern
+Yolcu bindi, hedefe götür|Passenger on board|Sərnişin mindi, mənzilə apar|Пассажир сел, вези|Fahrgast an Bord
+✅ Görev tamam +{} ₺|✅ Job done +{} ₺|✅ Tapşırıq bitdi +{} ₺|✅ Задание выполнено +{} ₺|✅ Auftrag erledigt +{} ₺
+Hedef: {} m|Destination: {} m|Mənzil: {} m|Цель: {} м|Ziel: {} m
+Yük deposu: {} m|Depot: {} m|Yük anbarı: {} m|Склад: {} м|Lager: {} m
+Yolcu: {} m|Passenger: {} m|Sərnişin: {} m|Пассажир: {} м|Fahrgast: {} m
+Sağ şeritte dur|Stop in the right lane|Sağ zolaqda dayan|Остановись в правом ряду|Rechts anhalten
+Sağa geç|Move right|Sağa keç|Держись правее|Rechts einordnen
+🏃 Kaç|🏃 Run|🏃 Qaç|🏃 Бежать|🏃 Abhauen
+Al (50 ₺)|Buy (50 ₺)|Al (50 ₺)|Купить (50 ₺)|Kaufen (50 ₺)
+Kavun 50 ₺|Melon 50 ₺|Qovun 50 ₺|Дыня 50 ₺|Melone 50 ₺
+🍈 Kavuncu: "Akide şekeri! Kavunlar bal!"|🍈 Melon seller: "Sweet as candy!"|🍈 Qovunçu: "Bal kimi qovun!"|🍈 Продавец: «Дыни как мёд!»|🍈 Melonenverkäufer: „Honigsüß!“
+🍈 Afiyet olsun! NOS doldu|🍈 Enjoy! NOS full|🍈 Nuş olsun! NOS doldu|🍈 Приятного! NOS полный|🍈 Guten Appetit! NOS voll
+🏃 Kaçtın!|🏃 You ran!|🏃 Qaçdın!|🏃 Убежал!|🏃 Entkommen!
+Nasıl oynanır?|How to play|Necə oynanır?|Как играть?|Spielanleitung
+Sağdaki pedallarla gaz ver ve fren yap, soldaki direksiyonla dön (🕹️ ok tuşlarına çevirir).|Use the pedals on the right to accelerate and brake, steer with the wheel on the left (🕹️ switches to arrows).|Sağdakı pedallarla qaz ver və əyləc bas, soldakı sükanla dön (🕹️ oxlara keçir).|Педали справа — газ и тормоз, руль слева (🕹️ включает стрелки).|Rechts Gas und Bremse, links lenken (🕹️ wechselt zu Pfeilen).
+⬅️ ➡️ sinyal, 🔆 selektör (öndeki yol verir), 🎵 müzik, 🧹 silecek, 👀 yan koltuk, 📷 kamera.|⬅️ ➡️ signals, 🔆 flash (car ahead gives way), 🎵 music, 🧹 wipers, 👀 passenger, 📷 camera.|⬅️ ➡️ dönmə işığı, 🔆 işıq vur (qabaqdakı yol verir), 🎵 musiqi, 🧹 şüşəsilən, 👀 yan oturacaq, 📷 kamera.|⬅️ ➡️ поворотники, 🔆 мигнуть фарами, 🎵 музыка, 🧹 дворники, 👀 пассажир, 📷 камера.|⬅️ ➡️ Blinker, 🔆 Lichthupe, 🎵 Musik, 🧹 Wischer, 👀 Beifahrer, 📷 Kamera.
+Sürdükçe para kazan, garajdan araba al.|Earn money while driving, buy cars in the garage.|Sürdükcə pul qazan, qarajdan maşın al.|Зарабатывай в пути, покупай машины в гараже.|Beim Fahren Geld verdienen, in der Garage Autos kaufen.
+Benzinlik tabelasını görünce en sağa geç. İçeride benzin, market ve oto yıkama var.|Move far right at the gas station sign. Fuel, shop and car wash inside.|Lövhəni görəndə ən sağa keç. İçəridə benzin, market və yuma var.|У знака заправки перестройся вправо. Там топливо, магазин и мойка.|Am Tankschild ganz rechts fahren. Dort gibt es Benzin, Shop und Wäsche.
+Yuvarlak tabela hız sınırıdır (// sınırsız). Aşarsan polis gelir; durursan 100 ₺ ceza.|The round sign is the speed limit (// none). Speed and police come; stop for a 100 ₺ fine.|Dairəvi lövhə sürət həddidir (// limitsiz). Keçsən polis gəlir; dayansan 100 ₺ cərimə.|Круглый знак — лимит скорости (// без лимита). Превысишь — приедет полиция, штраф 100 ₺.|Das runde Schild ist das Tempolimit (// keins). Zu schnell? Polizei, 100 ₺ Strafe.
+Ambulans, polis ve makam aracına yol ver: +100 ₺.|Give way to ambulance, police and official cars: +100 ₺.|Təcili yardım, polis və rəsmi maşına yol ver: +100 ₺.|Уступи скорой, полиции и кортежу: +100 ₺.|Rettung, Polizei und Staatswagen durchlassen: +100 ₺.
+⚙️ Ayar: manuel vites, yağmur, kar, gece. 🎵 ile müzik, 👤 ile hesap (kendi sitende).|⚙️ Settings: manual gears, rain, snow, night, language. 🎵 music, 👤 account.|⚙️ Ayarlar: mexaniki qutu, yağış, qar, gecə, dil. 🎵 musiqi, 👤 hesab.|⚙️ Настройки: механика, дождь, снег, ночь, язык. 🎵 музыка, 👤 аккаунт.|⚙️ Optionen: Schaltung, Regen, Schnee, Nacht, Sprache. 🎵 Musik, 👤 Konto.
+📱 görev al. Benzinlikte inip kendin benzin doldurabilirsin.|📱 take jobs. At the station you can get out and refuel.|📱 tapşırıq götür. Yanacaqdoldurmada düşüb özün doldura bilərsən.|📱 задания. На заправке можно выйти и заправиться.|📱 Aufträge. An der Tankstelle selbst aussteigen und tanken.
+Tamam|OK|Oldu|Понятно|OK
+👤 Hesap|👤 Account|👤 Hesab|👤 Аккаунт|👤 Konto
+Google ile giriş|Sign in with Google|Google ilə daxil ol|Войти через Google|Mit Google anmelden
+E-posta ile|With email|E-poçt ilə|Через эл. почту|Mit E-Mail
+E-posta|Email|E-poçt|Эл. почта|E-Mail
+Şifre (en az 6 karakter)|Password (min. 6 characters)|Şifrə (ən azı 6 simvol)|Пароль (мин. 6 символов)|Passwort (min. 6 Zeichen)
+Giriş yap|Sign in|Daxil ol|Войти|Anmelden
+Hesap aç|Create account|Hesab aç|Регистрация|Konto erstellen
+Şifremi unuttum|Forgot password|Şifrəni unutdum|Забыл пароль|Passwort vergessen
+Telefon ile|With phone|Telefon ilə|По телефону|Mit Telefon
+SMS kodu gönder|Send SMS code|SMS kodu göndər|Отправить SMS-код|SMS-Code senden
+SMS kodu|SMS code|SMS kodu|SMS-код|SMS-Code
+Onayla|Confirm|Təsdiqlə|Подтвердить|Bestätigen
+Çıkış yap|Sign out|Çıxış|Выйти|Abmelden
+E-postanı onayla (gelen kutuna bak), sonra sayfayı yenile.|Confirm your email, then reload the page.|E-poçtunu təsdiqlə, sonra səhifəni yenilə.|Подтверди почту и обнови страницу.|E-Mail bestätigen, dann Seite neu laden.
+Sahip: bütün arabalar açık ⭐|Owner: all cars unlocked ⭐|Sahib: bütün maşınlar açıqdır ⭐|Владелец: всё открыто ⭐|Inhaber: alle Autos frei ⭐
+Hesabın açık, ilerlemen kaydediliyor.|Signed in, your progress is saved.|Hesabın açıqdır, irəliləyişin yadda saxlanır.|Вход выполнен, прогресс сохраняется.|Angemeldet, Fortschritt wird gespeichert.
+🎵 Müzik|🎵 Music|🎵 Musiqi|🎵 Музыка|🎵 Musik
+YouTube bağlantısı|YouTube link|YouTube linki|Ссылка YouTube|YouTube-Link
+Kendi müzik dosyan|Your own music file|Öz musiqi faylın|Свой музыкальный файл|Eigene Musikdatei
+Aç|Open|Aç|Открыть|Öffnen
+⏹ Sustur|⏹ Mute|⏹ Səsi kəs|⏹ Тишина|⏹ Stumm
+🎤 Rap ritmi|🎤 Rap beat|🎤 Rep ritmi|🎤 Рэп-бит|🎤 Rap-Beat
+📻 Radyo|📻 Radio|📻 Radio|📻 Радио|📻 Radio
+Gaz’a basılı tut!|Hold the gas pedal!|Qazı basıb saxla!|Держи газ!|Gas gedrückt halten!
+Garaj için önce dur (Fren)|Stop first to open the garage|Qaraj üçün əvvəl dayan|Сначала остановись|Erst anhalten
+Yüksek grafik|High graphics|Yüksək qrafika|Высокая графика|Hohe Grafik
+Hızlı grafik|Fast graphics|Sürətli qrafika|Быстрая графика|Schnelle Grafik
+Benzin kondu, yola devam|Fuel added, drive on|Benzin töküldü, yola davam|Бензин залит, в путь|Getankt, weiter geht's
+Ok tuşları|Arrow buttons|Ox düymələri|Стрелки|Pfeiltasten
+Direksiyon|Steering wheel|Sükan|Руль|Lenkrad
+🪙 +60 ₺|🪙 +60 ₺|🪙 +60 ₺|🪙 +60 ₺|🪙 +60 ₺
+Benzin bitti!|Out of fuel!|Benzin bitdi!|Бензин кончился!|Tank leer!
+Benzinliği geçtin! Sıradaki ileride.|You missed the station! Next one ahead.|Yanacaqdoldurmanı keçdin! Növbəti irəlidədir.|Проехал заправку! Следующая впереди.|Tankstelle verpasst! Nächste kommt.
+⛽ Benzinlik 800 m sonra, sağda|⛽ Gas station in 800 m, on the right|⛽ 800 m sonra sağda yanacaqdoldurma|⛽ Заправка через 800 м справа|⛽ Tankstelle in 800 m rechts
+⛽ Şimdi en sağa geç! ▶|⛽ Move far right now! ▶|⛽ İndi ən sağa keç! ▶|⛽ Перестраивайся вправо! ▶|⛽ Jetzt ganz rechts! ▶
+Çarptın! Dikkat et|Crash! Be careful|Vurdun! Diqqətli ol|Авария! Осторожнее|Unfall! Pass auf
+Yakın geçiş +15 ₺|Close pass +15 ₺|Yaxın keçid +15 ₺|Впритирку +15 ₺|Knapp vorbei +15 ₺
+İyi yolculuklar!|Have a nice trip!|Yaxşı yol!|Счастливого пути!|Gute Fahrt!
+Öndeki araç yol veriyor|Car ahead is giving way|Qabaqdakı maşın yol verir|Машина уступает|Der Vordermann macht Platz
+Silecekler açık|Wipers on|Şüşəsilən açıqdır|Дворники включены|Wischer an
+Silecekler kapalı|Wipers off|Şüşəsilən bağlıdır|Дворники выключены|Wischer aus
+🚓 Hız sınırını aştın! Dur!|🚓 Speeding! Stop!|🚓 Sürət həddini keçdin! Dayan!|🚓 Превышение! Остановись!|🚓 Zu schnell! Anhalten!
+🚓 Ceza: 100 ₺|🚓 Fine: 100 ₺|🚓 Cərimə: 100 ₺|🚓 Штраф: 100 ₺|🚓 Strafe: 100 ₺
+Polisten kaçtın 😅|You escaped the police 😅|Polisdən qaçdın 😅|Ушёл от полиции 😅|Der Polizei entkommen 😅
+🚨 Arkadan {} geliyor, yol ver!|🚨 {} behind you, give way!|🚨 Arxadan {} gəlir, yol ver!|🚨 Сзади {}, уступи!|🚨 {} von hinten, Platz machen!
+ambulans|ambulance|təcili yardım|скорая|Rettungswagen
+polis|police|polis|полиция|Polizei
+makam|official car|rəsmi maşın|кортеж|Staatswagen
+🙏 Saygıdan +100 ₺|🙏 For respect +100 ₺|🙏 Hörmətə görə +100 ₺|🙏 За уважение +100 ₺|🙏 Für Respekt +100 ₺
+🧹 Silecekleri açabilirsin|🧹 You can turn on the wipers|🧹 Şüşəsiləni aça bilərsən|🧹 Можно включить дворники|🧹 Du kannst die Wischer einschalten
+{} ₺ kazandın|You got {} ₺|{} ₺ qazandın|Получено {} ₺|{} ₺ erhalten
+Araban zaten var, 600 ₺ kazandın|You already own it, got 600 ₺|Maşın artıq var, 600 ₺ qazandın|Уже есть, получено 600 ₺|Schon vorhanden, 600 ₺ erhalten
+{} Standart senin oldu!|{} Standard is yours!|{} Standart sənindir!|{} Стандарт твой!|{} Standard gehört dir!`;
+const TR={},PAT=[],ORDER=['en','az','ru','de'];
+for(const line of DICT.split('\n')){const[k,...v]=line.split('|');
+  if(k.includes('{}'))PAT.push([new RegExp(k.replace(/[.*+?^$()|[\]\\]/g,'\\$&').replace('{}','(.+?)')+(k.endsWith('{}')?'$':'')),v]);else TR[k]=v}
+const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const FRAG=new RegExp('(?<!\\p{L})(?:'+Object.keys(TR).sort((a,b)=>b.length-a.length).map(esc).join('|')+')(?!\\p{L})','gu');
+let lang='tr';
+function tr(s){
+  const li=ORDER.indexOf(lang);if(li<0||!s)return s;const k=s.trim();if(!k)return s;
+  if(TR[k])return s.replace(k,TR[k][li]);
+  if(k.includes(' · '))return s.replace(k,k.split(' · ').map(tr).join(' · '));
+  for(const[re,v]of PAT){const m=k.match(re);if(m)return s.replace(k,()=>k.replace(re,()=>v[li].replace('{}',()=>tr(m[1]))))}
+  return s.replace(FRAG,f=>TR[f][li]);
+}
+function trNode(n){
+  if(n.nodeType===3){if(n.nodeValue===n._t&&n._l===lang)return;if(n.nodeValue!==n._t)n._o=n.nodeValue;n._l=lang;n._t=tr(n._o);if(n.nodeValue!==n._t)n.nodeValue=n._t}
+  else if(n.nodeType===1&&n.tagName!=='SCRIPT'&&n.tagName!=='STYLE'){if(n.placeholder){n._ph=n._ph||n.placeholder;n.placeholder=tr(n._ph)}for(const c of n.childNodes)trNode(c)}
+}
+new MutationObserver(l=>{if(lang==='tr')return;for(const m of l){if(m.type==='characterData')trNode(m.target);else m.addedNodes.forEach(trNode)}}).observe(document.body,{childList:true,subtree:true,characterData:true});
+function setLang(l){lang=LANGS[l]?l:'tr';document.documentElement.lang=lang;trNode(document.body);if(typeof fb!=='undefined'&&fb)fb.auth.languageCode=lang}
+/* ====== motor, tır, karakter, yürüme, görevler ====== */
+const isMoto=(i=S.car)=>CARS[i].shape==='moto', isTruck=(i=S.car)=>CARS[i].shape==='truck';
+const hex=(h)=>lin(h);
+const CHR={g:['erkek','kiz'],shirt:['#f2f2f2','#c62828','#1f5fd0','#1b8a4b','#111111','#ff5fa2','#f4b400'],pants:['#111318','#24426e','#6b5a3a','#8d1b1b','#d9d4c7'],hair:['#140d08','#6b3f22','#e8b84a','#a32c12','#9a9a9a'],hat:['','sapka','kask'],hc:['#c62828','#111111','#1f5fd0','#f2f2f2','#ff6a00','#ff5fa2']};
+const chr=()=>S.chr||(S.chr={g:'erkek',shirt:'#c62828',pants:'#24426e',hair:'#140d08',hat:'',hc:'#111111'});
+function head(x,y,z,yaw,helmet){
+  const c=chr(),m=M(T(x,y,z),Ry(yaw)),P_=(mesh_,px,py,pz,sx,sy,sz,col,o)=>draw(mesh_,M(m,T(px,py,pz),Sc(sx,sy,sz)),col,o);
+  P_(ball,0,0,0,.15,.17,.15,[.55,.27,.14],{r:.6});
+  for(const s of[-.055,.055])P_(ball,s,.02,-.14,.018,.018,.012,[.005,.005,.005]);
+  if(helmet||c.hat==='kask'){P_(ball,0,.045,.015,.2,.19,.2,hex(c.hc),{r:.15,coat:1,m:.3});P_(cube,0,.02,-.165,.26,.075,.06,[.01,.015,.025],{r:.05,coat:1})}
+  else{P_(ball,0,.07,.04,.165,.135,.155,hex(c.hair),{r:.5});
+    if(c.g==='kiz'){P_(ball,0,-.07,.1,.17,.22,.09,hex(c.hair),{r:.5});for(const s of[-.14,.14])P_(ball,s,-.08,.02,.055,.19,.08,hex(c.hair),{r:.5})}
+    if(c.hat==='sapka'){P_(ball,0,.13,0,.175,.085,.175,hex(c.hc),{r:.8});P_(cube,0,.11,-.19,.2,.025,.15,hex(c.hc),{r:.8})}}
+}
+function hero(x,z,yaw,walk){
+  const c=chr(),co=Math.cos(yaw),si=Math.sin(yaw),P_=(lx,y,lz)=>[x+lx*co+lz*si,y,z-lx*si+lz*co];
+  const sw_=Math.sin(walk)*.28,skin=[.55,.27,.14],sh=hex(c.shirt),pa=hex(c.pants);
+  for(const s of[-1,1]){limb(P_(s*.11,.88,0),P_(s*.12,.06,s*sw_),.085,pa,{r:.8});const f=P_(s*.12,.05,s*sw_-.05);block(f[0],f[1],f[2],.14,.09,.16,[.02,.02,.022],{r:.5});
+    limb(P_(s*.24,1.42,0),P_(s*.33,.92,-s*sw_*.8),.055,sh,{r:.7});draw(ball,M(T(...P_(s*.33,.9,-s*sw_*.8)),Sc(.05,.06,.05)),skin,{r:.6})}
+  draw(cube,M(T(...P_(0,1.17,0)),Ry(yaw),Sc(c.g==='kiz'?.36:.44,.6,.25)),sh,{r:.7});
+  if(c.g==='kiz')draw(cube,M(T(...P_(0,.86,0)),Ry(yaw),Sc(.44,.24,.3)),pa,{r:.7});
+  head(x,1.66,z,yaw);
+}
+function moto3d(x,z,o,solo){
+  const col=lin(o.paint),paint={r:.3,m:.6,coat:1,dirt:o.dirt||0},blk=[.012,.012,.014];
+  const base=M(T(x,o.y||0,z),Ry(-(o.yaw||0)),Rz((o.roll||0)*7));
+  const B=(px,py,pz,w,h,d,c,op,rx=0)=>draw(cube,M(base,T(px,py,pz),Rx(rx),Sc(w,h,d)),c,op);
+  const E=(px,py,pz,sx,sy,sz,c,op)=>draw(ball,M(base,T(px,py,pz),Sc(sx,sy,sz)),c,op);
+  for(const wz of[-.78,.72]){const wm=M(base,T(0,.34,wz),Rx(-(o.spin||0)),Sc(.75,1,1));draw(tyre,wm,[.008,.008,.009],{r:.85});draw(rim,wm,lin(o.rim||'#bfc5ce'),{r:.22,m:1})}
+  for(const s of[-.09,.09]){B(s,.66,-.66,.04,.7,.04,[.5,.52,.56],{m:1,r:.2},.42);B(s,.4,.45,.05,.08,.62,blk,{m:.6,r:.4})}
+  B(0,.46,-.02,.26,.3,.66,[.07,.072,.08],{m:.9,r:.3});
+  E(0,.86,-.2,.19,.17,.36,col,paint);B(0,.83,.28,.24,.09,.56,blk,{r:.8});E(0,.86,.62,.14,.11,.3,col,paint);
+  E(0,.82,-.6,.2,.24,.22,col,paint);B(0,1.04,-.66,.24,.18,.03,[.012,.02,.035],{r:.05,coat:1},-.5);
+  B(0,1.07,-.48,.66,.035,.04,blk,{r:.4,m:.6});for(const s of[-.34,.34])B(s,1.07,-.47,.1,.06,.06,blk,{r:.9});
+  E(0,.86,-.79,.09,.08,.05,[.8,.8,.75],{r:.1,em:[5,4.4,3]});B(0,.86,.91,.14,.07,.04,[.3,.004,.004],{em:o.brake?[7,.12,.05]:[1.6,.02,.01]});
+  for(const s of[-1,1])if(o.blink===s)B(s*.18,.82,.88,.07,.07,.05,[1,.4,0],{em:[9,3,0]});
+  draw(tyre,M(base,T(.2,.4,.62),Ry(1.5708),Sc(1.3,.2,.2)),[.3,.3,.32],{r:.2,m:1});
+  if(o.neon){const n=lin(o.neon).map(a=>a*7);for(const s of[-.16,.16])B(s,.28,0,.02,.02,.9,[0,0,0],{em:n})}
+  if(o.bi!=null)for(const s of[-1,1])draw(quadM,M(base,T(s*.2,.88,-.2),Ry(s*1.5708),Sc(.17,.17,1)),[1,1,1],{kind:2,map:badgeTex(o.bi),em:[.7,.7,.7]});
+  if(o.rider){const c=chr(),tf=p=>{const m=base;return[m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12],m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+m[13],m[2]*p[0]+m[6]*p[1]+m[10]*p[2]+m[14]]};
+    const L=(a,b,r,cc)=>limb(tf(a),tf(b),r,cc,{r:.7});
+    for(const s of[-1,1]){L([s*.12,.95,.22],[s*.22,.82,-.25],.085,hex(c.pants));L([s*.22,.82,-.25],[s*.2,.38,-.05],.07,hex(c.pants));
+      L([s*.21,1.4,-.08],[s*.3,1.18,-.25],.058,hex(c.shirt));L([s*.3,1.18,-.25],[s*.32,1.09,-.46],.048,hex(c.shirt))}
+    L([0,.95,.22],[0,1.45,-.08],c.g==='kiz'?.16:.19,hex(c.shirt));
+    const h=tf([0,1.66,-.16]);head(h[0],h[1],h[2],-(o.yaw||0),true);
+    if(o.back){for(const s of[-1,1])L([s*.12,.95,.55],[s*.26,.5,.3],.08,[.02,.02,.03]);L([0,.95,.55],[0,1.45,.3],.17,[.05,.2,.08]);const p=tf([0,1.68,.27]);draw(ball,M(T(...p),Sc(.18,.18,.18)),[.8,.5,.02],{r:.2,coat:1})}}
+}
+function motoCockpit(px){
+  const col=lin(my().paint),skin=[.55,.27,.14],t=steer*.3,c=chr();
+  const h=M(T(px,1.08,-.55),Ry(-t));
+  draw(cube,M(h,Sc(.72,.035,.045)),[.012,.012,.014],{r:.4,m:.6});
+  for(const s of[-1,1]){draw(cube,M(h,T(s*.33,0,0),Sc(.13,.062,.062)),[.01,.01,.01],{r:.9});draw(cube,M(h,T(s*.3,.11,-.02),Sc(.1,.06,.02)),[.01,.015,.02],{r:.05,coat:1});
+    const hand=[px+s*.31,1.1,-.55+s*t*.3];draw(ball,M(T(...hand),Sc(.05,.045,.055)),skin,{r:.6});limb(hand,[px+s*.36,.95,-.1],.042,hex(c.shirt),{r:.7})}
+  draw(ball,M(T(px,.86,-.3),Sc(.2,.16,.34)),col,{r:.25,m:.6,coat:1});
+  draw(quadM,M(T(px,1.13,-.66),Rx(-.5),Sc(.3,.112,1)),[1,1,1],{kind:2,map:gaugeTex,em:[1.6,1.6,1.6]});
+}
+
+function truck3d(x,z,o){
+  const col=lin(o.paint),paint={r:.35,m:.4,coat:1,dirt:o.dirt||0},base=M(T(x,o.y||0,z),Ry(-(o.yaw||0)));
+  const B=(px,py,pz,w,h,d,c,op)=>draw(cube,M(base,T(px,py,pz),Sc(w,h,d)),c,op),glass=[.012,.02,.032],gl_={r:.08,m:.2,coat:1},blk=[.012,.012,.014];
+  B(0,1.75,-2.75,2.3,2.2,1.8,col,paint);B(0,2.95,-2.55,2.1,.2,1.35,col,paint);
+  B(0,2.2,-3.66,2.06,.85,.03,glass,gl_);for(const s of[-1,1]){B(s*1.16,2.2,-2.95,.03,.75,1,glass,gl_);B(s*1.32,2.15,-3.45,.1,.45,.16,blk);B(s*.82,1.05,-3.68,.36,.18,.04,[.8,.8,.75],{em:[4,3.6,2.6]})}
+  B(0,1.25,-3.67,1.2,.5,.03,blk,{m:.8,r:.3});B(0,.7,-3.6,2.34,.32,.3,blk);
+  B(0,.85,.2,1.5,.25,7,blk,{r:.6});B(0,2.15,.95,2.36,2.3,5.4,[.62,.64,.68],{r:.45,m:.3,dirt:o.dirt||0});
+  for(const s of[-1,1]){B(s*1.19,1.55,.95,.02,.3,5.4,col,paint);for(let k=0;k<6;k++)B(s*1.19,2.35,-1.4+k*.94,.015,1.7,.05,[.3,.31,.34],{m:.6})}
+  for(const s of[-1,1]){B(s*.8,.85,3.66,.4,.16,.05,[.3,.004,.004],{em:o.brake?[7,.12,.05]:[1.6,.02,.01]});if(o.blink===s)B(s*1.1,.85,3.67,.14,.16,.05,[1,.4,0],{em:[9,3,0]});
+    for(const wz of[-2.8,1.9,3]){const wm=M(base,T(s*1.05,.48,wz),Rx(-(o.spin||0)),Sc(1.1,1.4,1.4));draw(tyre,wm,[.008,.008,.009],{r:.85});draw(rim,wm,lin(o.rim||'#bfc5ce'),{r:.22,m:1})}}
+  draw(quadM,M(base,T(0,.66,3.72),Sc(.54,.14,1)),[1,1,1],{kind:2,map:label(o.name||'34 TIR 34','#f4f4f4','#111'),em:[.5,.5,.5]});
+}
+/* ---- görevler ---- */
+let job=null,jobCrash=0;
+const JOBS={taxi:['🚕 Taksi',i=>!isMoto(i)&&!isTruck(i),'Her arabayla'],tag:['🛵 Tag',i=>!isTruck(i),'Araba ve motorla'],truck:['🚚 Tırcılık',i=>isTruck(i),'Sadece tırla']};
+const awayFromStation=p=>{const r=((p-nextSt)%EVERY+EVERY)%EVERY;return r<200||r>EVERY-200?p+420:p};
+function startJob(k){job={k,stage:0,at:awayFromStation(pos+260)};jobCrash=0;$('jobs').classList.add('hide');say(k==='truck'?'Yük deposuna git':'Yolcu bekliyor, onu al',3)}
+function renderJobs(){
+  $('joblist').innerHTML='';
+  for(const[k,[n,ok,note]]of Object.entries(JOBS)){const b=btn('joblist',`${n} — ${note}`,()=>startJob(k),job&&job.k===k,!ok(S.car));b.classList.add('big2')}
+  if(job)btn('joblist','✕ Görevi iptal et',()=>{job=null;$('jobs').classList.add('hide')});
+}
+function jobTick(){
+  const el=$('job');if(job&&!JOBS[job.k][1](S.car))job=null;
+  el.classList.toggle('hide',!job);if(!job)return;
+  const d=job.at-pos;
+  if(d<-14){job.at=awayFromStation(pos+320);say('Geçtin! Noktayı ileri aldım',2.5)}
+  if(Math.abs(d)<9&&x>2.2&&v*3.6<18){
+    if(job.stage===0){job.stage=1;job.len=1100+Math.random()*900|0;job.at=awayFromStation(pos+job.len);say(job.k==='truck'?'Yük yüklendi, teslim et':'Yolcu bindi, hedefe götür',3)}
+    else{let r=job.k==='truck'?400+job.len*.2:job.k==='tag'?80+job.len*.12:100+job.len*.15;r*=Math.max(.5,1-jobCrash*.1);if(job.k==='tag'&&!jobCrash)r+=50;r=Math.round(r);S.money+=r;S.jobs=(S.jobs||0)+1;job=null;say(`✅ Görev tamam +${r} ₺`,3.5);save();el.classList.add('hide');return}
+  }
+  const what=job.stage?'Hedef':job.k==='truck'?'Yük deposu':'Yolcu';
+  el.textContent=`${JOBS[job.k][0]} · ${what}: ${Math.max(0,Math.round(d))} m · ${d<80?'Sağ şeritte dur':'Sağa geç'}`;
+}
+function jobScene(){
+  if(!job||state==='garage')return;const d=job.at-pos;if(d>300||d<-20)return;const z=-d,bob=Math.sin(performance.now()/250)*.15;
+  draw(cube,M(T(6.3,3.1+bob,z),Ry(performance.now()/600),Rz(.785),Sc(.45,.45,.45)),[1,.7,0],{em:job.stage?[.3,8,1]:[9,5,0]});
+  if(!job.stage){if(job.k==='truck'){for(let k=0;k<3;k++)block(8+k%2*.4,.6+(k===2?1.1:0),z-1+(k===1?2.2:0),1.6,1.1,1.8,[[.5,.05,.03],[.03,.2,.4],[.6,.4,.02]][k],{r:.6})}
+    else person(6.3,z,{shirt:[.05,.25,.6],pants:[.02,.02,.03],hair:[.05,.02,.01],thumb:1})}
+  else{for(const s of[5.9,8])block(s,1.5,z,.12,3,.12,[.8,.8,.82],{m:.8});for(let k=0;k<10;k++)for(let j=0;j<2;j++)block(5.95+k*.22,2.7+j*.22,z,.22,.22,.05,(k+j)%2?[.9,.9,.9]:[.01,.01,.01])}
+}
+
+/* ---- arabadan inme ---- */
+let walk=null;
+const PUMP=[9.2,-6],DOOR=[11.1,-14];
+function startWalk(){x=7.2;v=0;walk={x:5.5,z:-.2,yaw:0,t:0,hose:false,paid:0};show('walk');say('Pompaya yürü ve hortumu al',3)}
+function walkAct(){
+  const w=walk,near=(a,b,r=1.5)=>Math.hypot(w.x-a,w.z-b)<r;
+  if(!w.hose&&near(PUMP[0],PUMP[1]))return['⛽ Hortumu al',()=>{w.hose=true;say('Arabanın sağ arkasına git',3)}];
+  if(w.hose&&near(8.4,1,1.3))return['⛽ Doldur (basılı tut)',null,true];
+  if(w.hose&&near(PUMP[0],PUMP[1]))return['Hortumu bırak',()=>{w.hose=false}];
+  if(!w.hose&&near(DOOR[0],DOOR[1],2))return['🛒 Markete gir',()=>openStation()];
+  if(near(5.6,-.2,1.4))return['🚗 Arabaya bin',()=>{if(w.hose){say('Önce hortumu pompaya bırak');return}walk=null;resume()}];
+  return null;
+}
+function walkUpdate(dt){
+  const w=walk;if(!w)return;
+  let dx=(keys.wr?1:0)-(keys.wl?1:0),dz=(keys.wd?1:0)-(keys.wu?1:0);
+  if(dx||dz){const l=Math.hypot(dx,dz),sp=4.2*dt/l;let nx=Math.max(3.5,Math.min(11.4,w.x+dx*sp)),nz=Math.max(-16,Math.min(6,w.z+dz*sp));
+    const solid=(a,b)=>Math.abs(a-7.2)<1.2&&Math.abs(b)<(isTruck()?3.9:2.3)||Math.abs(a-9.9)<.5&&(Math.abs(b+6)<.65||Math.abs(b+10)<.65);
+    if(!solid(nx,w.z))w.x=nx;if(!solid(w.x,nz))w.z=nz;w.yaw=Math.atan2(-dx,-dz);w.t+=dt*10}
+  else w.t=0;
+  const a=walkAct(),b=$('wact');b.classList.toggle('hide',!a);
+  if(a){if(b.textContent!==a[0]&&b.dataset.l!==a[0]){b.dataset.l=a[0];b.textContent=a[0]}
+    if(a[2]&&keys.act){const m=my(),l=Math.max(0,Math.min(8*dt,tankMax()-m.fuel,S.money/5));m.fuel+=l;S.money-=l*5;w.paid+=l*5;if(!l&&msgT<=0)say(m.fuel>=tankMax()-.01?'Depo doldu ✅':'Paran yetmiyor',2)}}
+  $('winfo').textContent=`⛽ ${my().fuel.toFixed(1)} / ${tankMax()} L · ${admin?'∞':Math.floor(S.money)} ₺`;
+}
+function walkScene(){
+  if(!walk)return;const w=walk,z=walk.z;hero(w.x,z,w.yaw,w.t);
+  if(w.hose){const a=[9.55,1.4,-6],b=[w.x+Math.cos(w.yaw)*.3,1,z-Math.sin(w.yaw)*.3],mid=[(a[0]+b[0])/2,.25,(a[2]+b[2])/2];limb(a,mid,.035,[.01,.01,.01],{r:.6});limb(mid,b,.035,[.01,.01,.01],{r:.6});block(b[0],b[1],b[2],.12,.14,.24,[.7,.02,.02],{coat:1})}
+  draw(cube,M(T(DOOR[0]+.85,1.1,DOOR[1]),Sc(.08,2.2,1.3)),[.02,.05,.08],{r:.05,coat:1,em:[.3,.6,.9]});
+}
 /* ---------- ekranlar ---------- */
 function show(s){
   state=s;for(const k in keys)keys[k]=false;
   document.querySelectorAll('[data-k]').forEach(b=>b.classList.remove('on'));axis=0;held.clear();
   $('garage').classList.toggle('hide',s!=='garage');$('station').classList.toggle('hide',s!=='station');
   for(const id of['hud','steer','pedal','nos','horn','tools','limit'])$(id).classList.toggle('hide',s!=='drive');
-  $('gears').classList.toggle('hide',s!=='drive'||!opt().manual);$('melon').classList.toggle('hide',s!=='melon');$('tow').classList.add('hide');if(s!=='drive'&&s!=='melon'){$('msg').textContent='';msgT=0}
+  $('gears').classList.toggle('hide',s!=='drive'||!opt().manual);$('walkui').classList.toggle('hide',s!=='walk');$('job').classList.toggle('hide',s!=='drive'||!job);
+  for(const k of['wipe','peek'])document.querySelector(`[data-k=${k}]`).classList.toggle('hide',isMoto());$('melon').classList.toggle('hide',s!=='melon');$('tow').classList.add('hide');if(s!=='drive'&&s!=='melon'&&s!=='walk'){$('msg').textContent='';msgT=0}
   if(s==='garage')renderGarage();
 }
 let back='drive',started=false;
-function openStation(){show('station');renderStation()}
+function openStation(){walk=null;show('station');renderStation()}
 function renderStation(){
   const m=my(),need=tankMax()-m.fuel;
   $('sinfo').textContent=`Depo: ${m.fuel.toFixed(1)} / ${tankMax()} L · Paran: ${Math.floor(S.money)} ₺ · Litre 5 ₺`;
@@ -1026,6 +1428,7 @@ function buy(l){const m=my();l=Math.min(l,tankMax()-m.fuel,S.money/5);m.fuel+=l;
 $('shop').onclick=e=>{const k=e.target.dataset?.buy;if(!k)return;const[cost,msg]={su:[10,'Su içtin, NOS +25%'],kahve:[25,'Kahve içtin, NOS +60%'],tost:[40,'Tost yedin, NOS doldu'],yika:[50,'Araban pırıl pırıl']}[k];
   if(S.money<cost){$('smsg').textContent='Paran yetmiyor';return}S.money-=cost;if(k==='yika')my().dirt=0;else nitro=Math.min(1,nitro+{su:.25,kahve:.6,tost:1}[k]);$('smsg').textContent=msg;save();renderStation()};
 $('f10').onclick=()=>buy(10);$('ffull').onclick=()=>buy(999);
+$('swalk').onclick=startWalk;
 $('sgarage').onclick=()=>{back='station';show('garage')};
 function resume(){x=3.6;v=0;pos=nextSt+15;nextSt+=EVERY;seen=0;npcs.forEach((n,i)=>npcs[i]=spawn(pos+40+i*(384/map().count)));show('drive');say('İyi yolculuklar!')}
 $('leave').onclick=resume;
@@ -1047,11 +1450,11 @@ function honk(){try{audio=audio||new AudioContext();audio.resume();const g=audio
 function apply(){
   const on={};axis=0;
   for(const h of held.values()){on[h.k]=true;if(h.k==='wheel'){const b=$('swc').getBoundingClientRect();axis=Math.max(-1,Math.min(1,(h.x-b.left-b.width/2)/(b.width*.36)))}}
-  for(const k of['left','right','gas','brake','nos'])keys[k]=!!on[k];
+  for(const k of['left','right','gas','brake','nos','wu','wd','wl','wr','act'])keys[k]=!!on[k];
   document.querySelectorAll('[data-k]').forEach(e=>e.classList.toggle('on',!!on[e.dataset.k]));
 }
 addEventListener('pointerdown',()=>ac(),{capture:true});
-function down(id,target,x){const e=target.closest&&target.closest('[data-k]');if(!e||state!=='drive')return false;held.set(id,{k:e.dataset.k,x});action(e.dataset.k);apply();return true}
+function down(id,target,x){const e=target.closest&&target.closest('[data-k]');if(!e||state!=='drive'&&state!=='walk')return false;held.set(id,{k:e.dataset.k,x});if(state==='drive')action(e.dataset.k);else if(e.dataset.k==='act'){const a=walkAct();if(a&&a[1]){held.delete(id);a[1]();return true}}apply();return true}
 function move(id,x){const h=held.get(id);if(h){h.x=x;apply()}}
 function up(id){if(held.delete(id))apply()}
 addEventListener('touchstart',e=>{let used=false;for(const t of e.changedTouches)used=down(t.identifier,t.target,t.clientX)||used;if(used)e.preventDefault()},{passive:false});
@@ -1083,7 +1486,7 @@ function loop(t){
   const raw=Math.min(.2,(t-last)/1000),dt=Math.max(0,Math.min(.05,raw));last=t;
   engine();if(state!=='garage'){
     if(state==='drive'){
-      update(dt);if(state==='drive')extras(dt);$('gnum').textContent=gear;document.querySelector('[data-k=sigL]').classList.toggle('lit',sig<0&&t%760<380);document.querySelector('[data-k=sigR]').classList.toggle('lit',sig>0&&t%760<380);
+      update(dt);if(state==='drive'){extras(dt);jobTick()}$('gnum').textContent=gear;document.querySelector('[data-k=sigL]').classList.toggle('lit',sig<0&&t%760<380);document.querySelector('[data-k=sigR]').classList.toggle('lit',sig>0&&t%760<380);
       if(msgT>0&&(msgT-=dt)<=0)$('msg').textContent='';
       const m=my(),f=m.fuel/tankMax();
       $('spd').textContent=Math.round(v*3.6);drawWheelUI();drawMini();$('nosv').textContent=Math.round(nitro*100)+'%';$('money').textContent=admin?'∞ ₺':Math.floor(S.money)+' ₺';
@@ -1091,7 +1494,7 @@ function loop(t){
       $('fuelfill').style.width=f*100+'%';$('fuelfill').style.background=f<.25?'#ff3b30':'#4cd964';
       $('next').textContent='Benzinlik: '+Math.max(0,Math.round(nextSt-pos))+' m';
       if((saveT+=dt)>2){saveT=0;save()}
-    }
+    }else if(state==='walk'){walkUpdate(dt);if(msgT>0&&(msgT-=dt)<=0)$('msg').textContent=''}
   }
   render(dt);if(!document.hidden)adapt(raw);
   requestAnimationFrame(loop);
@@ -1188,11 +1591,11 @@ async function cloudInit(){
     const [A,U,F]=await Promise.all(['app','auth','firestore'].map(n=>import(base+'firebase-'+n+'.js')));
     const app=A.initializeApp(window.OYUN_CONFIG);
     fb={...U,doc:F.doc,getDoc:F.getDoc,setDoc:F.setDoc,auth:U.getAuth(app),db:F.getFirestore(app)};
-    fb.auth.languageCode='tr';
+    fb.auth.languageCode=lang;
     fb.onAuthStateChanged(fb.auth,async u=>{
       const had=user;user=u;cloudReady=false;admin=!!(u&&u.emailVerified&&await sha((u.email||'').toLowerCase())===OWNER);
       if(u){try{const d=await fb.getDoc(fb.doc(fb.db,'users',u.uid));
-          if(d.exists()){const c=JSON.parse(d.data().save);if(c&&c.cars&&c.cars.length===CARS.length)S=upgrade(c)}
+          if(d.exists()){const c=JSON.parse(d.data().save);if(usable(c))S=fit(upgrade(c))}
           cloudReady=true;refresh();save();push(true);msg('Hesabın açık, ilerlemen kaydediliyor.')}
         catch(e){msg('Kayıt okunamadı. İnterneti kontrol edip sayfayı yenile.')}}
       else if(had){S=freshState();refresh();save()}
@@ -1215,9 +1618,9 @@ $('acc').onclick=()=>{openSheet('account');accountUI()};
 onSaved=()=>push(false);
 addEventListener('visibilitychange',()=>{if(document.hidden){save();push(true)}});
 function boot(d){
-  if(d&&d.S){S=upgrade(d.S);pos=d.pos;nextSt=d.nextSt;inside=d.inside;}
+  if(d&&d.S){S=fit(upgrade(d.S));pos=d.pos;nextSt=d.nextSt;inside=d.inside;}
   if(!owned(S.car,bodyOf(S.car))){S.car=S.last.car;my().body=S.last.body}
-  resize();renderGarage();requestAnimationFrame(loop);cloudInit();
+  resize();setLang(S.lang||'tr');renderGarage();requestAnimationFrame(loop);cloudInit();
 }
 window.claude?.hot?.snapshot(()=>({S,pos,nextSt,inside}));
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
