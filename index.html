@@ -52,7 +52,7 @@ button:disabled{opacity:.4}
 #gears div.on{background:#ffc62e}
 .land #tools{top:52px!important;right:90px!important}
 .land #limit{top:104px!important}
-.land #msg{top:100px!important}
+.land #msg{top:6px!important;line-height:1.2;padding:0 2px}
 .land #gears{right:150px!important;bottom:8px!important}
 .land #tow{bottom:120px!important}
 #tow{position:fixed;left:20px;right:20px;bottom:185px;max-width:400px;margin:auto}
@@ -180,7 +180,7 @@ input[type=text],input[type=email],input[type=password],input[type=tel],input[ty
 .land #menu{right:238px;top:0}
 .land #mus{right:290px;top:0}
 .land #info{top:40px}
-.land #msg{top:52px;left:170px;right:110px;font-size:15px}
+.land #msg{left:150px;right:345px;font-size:13px}
 .land #swc{width:128px}
 .land #gasP{height:96px}
 .land #brakeP{height:60px}
@@ -241,7 +241,7 @@ button.mcard{display:flex;flex-direction:column;align-items:center;justify-conte
 #player button{flex:1;padding:5px 0;background:#000a;font-size:13px;border-radius:6px}
 #pname{display:block;font-size:11px;font-weight:800;margin-top:2px;white-space:nowrap;overflow:hidden}
 #limit{left:142px!important;top:52px!important}
-.land #job{left:198px!important}
+.land #job{left:196px!important;top:46px!important;right:230px!important;font-size:12px!important;padding:3px 6px}
 </style>
 <div class="panel hide" id="station"><div class="wrap">
   <h1>⛽ Benzinlik</h1>
@@ -342,6 +342,9 @@ const EMB=[
 [['#0b1f4d','Bg',0],['#f2c200','Fe',1],['#222222','Cm',2],['#e0a800','Rn',3],['#0f3d2e','Bn',0],['#b35c00','Dm',4],['#b0121a','Hn',4],['#163e8c','Fd',2],['#8e1020','Mt',3],['#2d6a8c','Ld',1],['#1b6b3a','Sk',0],['#5a5f6a','Pr',1],['#7a5a12','Cv',2],['#14493c','Am',3],['#33486b','Hy',4],['#3c5c00','Lb',1]].forEach(([col,t,k])=>EMB.push(g=>{g.fillStyle=col;
  if(k===0)dot(g,col);else if(k===1)poly(g,[[12,8],[116,8],[110,88],[64,124],[18,88]]);else if(k===2)poly(g,[[64,3],[125,64],[64,125],[3,64]]);else if(k===3)poly(g,[[34,8],[94,8],[124,64],[94,120],[34,120],[4,64]]);else g.fillRect(8,20,112,88);
  g.fillStyle=col==='#f2c200'?'#111':'#fff';g.font='italic 900 50px Georgia,serif';g.textAlign='center';g.textBaseline='middle';g.fillText(t,64,66)}));
+[['#3f5d45','MS',1],['#1d4f9e','BM',0],['#6a2bbd','Ad',2],['#00796b','Gf',0],['#7a5a12','Op',3],['#1565c0','Ft',4],['#b71c1c','Tf',1],['#1f3f9e','Ym',0],['#c62828','Hm',4],['#2e7d32','Kw',3],['#0d47a1','Tr',4]].forEach(([col,t,k],i)=>EMB[i]=g=>{g.fillStyle=col;
+ if(k===0)dot(g,col);else if(k===1)poly(g,[[12,8],[116,8],[110,88],[64,124],[18,88]]);else if(k===2)poly(g,[[64,3],[125,64],[64,125],[3,64]]);else if(k===3)poly(g,[[34,8],[94,8],[124,64],[94,120],[34,120],[4,64]]);else g.fillRect(8,20,112,88);
+ g.fillStyle='#fff';g.font='italic 900 50px Georgia,serif';g.textAlign='center';g.textBaseline='middle';g.fillText(t,64,66)});
 const BG=[];function badge(i){if(!BG[i]){const c=document.createElement('canvas');c.width=c.height=128;EMB[i](c.getContext('2d'));BG[i]={c,url:c.toDataURL()}}return BG[i]}
 let tab='map';
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate()};
@@ -451,7 +454,7 @@ function update(dt){
   }
   pos+=v*dt;S.km=(S.km||0)+v*dt/1000;
   if(!empty&&v>0){
-    m.fuel=Math.max(0,m.fuel-v*dt*.0065*(.6+v/55)*(isMoto()?.4:isTruck()?1.8:1));
+    m.fuel=Math.max(0,m.fuel-v*dt*.0025*(.6+v/55)*(isMoto()?.4:isTruck()?1.8:1));
     S.money+=v*dt*1.5;
     if(Math.floor(pos/250)!==Math.floor((pos-v*dt)/250)&&msgT<=0)say('🪙 +375 ₺',1.2);
     if(m.fuel===0)say('Benzin bitti!',4);
