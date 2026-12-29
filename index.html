@@ -455,8 +455,8 @@ function update(dt){
   pos+=v*dt;S.km=(S.km||0)+v*dt/1000;
   if(!empty&&v>0){
     m.fuel=Math.max(0,m.fuel-v*dt*.0025*(.6+v/55)*(isMoto()?.4:isTruck()?1.8:1));
-    S.money+=v*dt*1.5;
-    if(Math.floor(pos/250)!==Math.floor((pos-v*dt)/250)&&msgT<=0)say('🪙 +375 ₺',1.2);
+    S.money+=v*dt*1.2;
+    if(Math.floor(pos/250)!==Math.floor((pos-v*dt)/250)&&msgT<=0)say('🪙 +300 ₺',1.2);
     if(m.fuel===0)say('Benzin bitti!',4);
   }
   if(nextSt-pos<-12){nextSt+=EVERY;seen=0;say('Benzinliği geçtin! Sıradaki ileride.')}
@@ -1114,7 +1114,7 @@ function extras(dt){
   overT=lim&&kmh>lim+8?overT+dt:0;
   if(chase)overT=0;
   if(!overT)copRoll=false;
-  if(overT>1.5&&!police&&!copRoll){copRoll=true;if(Math.random()<.4){police={z:pos-35,x,t:0,stop:0};say('🚓 Hız sınırını aştın! Dur!',3)}}
+  if(overT>1.5&&!police&&!copRoll){copRoll=true;if(Math.random()<.2){police={z:pos-35,x,t:0,stop:0};say('🚓 Hız sınırını aştın! Dur!',3)}}
   if(police){const p=police;p.t+=dt;const gap=pos-p.z;p.z+=Math.min(v+(gap>9?9:0),gap>6.5?99:v)*dt;if(v<1)p.z=Math.min(pos-6.5,p.z+8*dt);p.x+=(x-p.x)*Math.min(1,dt*1.5);
     if(Math.floor(p.t*2.2)!==Math.floor((p.t-dt)*2.2)&&audio&&o.sound)beep(Math.floor(p.t*2.2)%2?760:980,audio.currentTime,.4,'triangle',.05);
     p.stop=v<1?p.stop+dt:0;
